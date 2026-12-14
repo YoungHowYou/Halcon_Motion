@@ -39,12 +39,333 @@ Herror HcPreCallUser(int proc_index_local, Hproc_handle *proc_handle)
   return HcPreCall(offset + proc_index_local, proc_handle);
 }
 
-HUserExport Herror T_Pi_Close(const Htuple PiHandle)
+HUserExport Herror T_Kinesis_ClearMessageQueue(const Htuple KinesisHandle)
 {
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
   err = HcPreCallUser(0,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_GetNextMessage(const Htuple KinesisHandle, Htuple *HasMessage, Htuple *MessageType, Htuple *MessageId, Htuple *MessageData)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(1,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCT(ph,0,HasMessage);
+    HcInitOCT(ph,1,MessageType);
+    HcInitOCT(ph,2,MessageId);
+    HcInitOCT(ph,3,MessageData);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCT(ph,0,HasMessage,err);
+  err = HcStoreOCT(ph,1,MessageType,err);
+  err = HcStoreOCT(ph,2,MessageId,err);
+  err = HcStoreOCT(ph,3,MessageData,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_GetStatusBits(const Htuple KinesisHandle, Htuple *StatusBits)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(2,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCT(ph,0,StatusBits);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCT(ph,0,StatusBits,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_GetPosition(const Htuple KinesisHandle, Htuple *Position)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(3,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCT(ph,0,Position);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCT(ph,0,Position,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_Stop(const Htuple KinesisHandle, const Htuple Mode)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(4,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Mode);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_MoveRelative(const Htuple KinesisHandle, const Htuple Displacement)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(5,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Displacement);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_MoveToPosition(const Htuple KinesisHandle, const Htuple Position)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(6,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Position);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_GetVelParams(const Htuple KinesisHandle, Htuple *Acceleration, Htuple *MaxVelocity)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(7,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCT(ph,0,Acceleration);
+    HcInitOCT(ph,1,MaxVelocity);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCT(ph,0,Acceleration,err);
+  err = HcStoreOCT(ph,1,MaxVelocity,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_SetVelParams(const Htuple KinesisHandle, const Htuple Acceleration, const Htuple MaxVelocity)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(8,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Acceleration);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,2,&MaxVelocity);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_Home(const Htuple KinesisHandle)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(9,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_EnableChannel(const Htuple KinesisHandle, const Htuple Enable)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(10,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Enable);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_StopPolling(const Htuple KinesisHandle)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(11,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_StartPolling(const Htuple KinesisHandle, const Htuple IntervalMs)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(12,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,1,&IntervalMs);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_GetHardwareInfo(const Htuple KinesisHandle, Htuple *ModelNo, Htuple *TypeId, Htuple *FirmwareVersion)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(13,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCT(ph,0,ModelNo);
+    HcInitOCT(ph,1,TypeId);
+    HcInitOCT(ph,2,FirmwareVersion);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCTEnc(ph,0,ModelNo,err);
+  err = HcStoreOCT(ph,1,TypeId,err);
+  err = HcStoreOCT(ph,2,FirmwareVersion,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_CheckConnection(const Htuple KinesisHandle, Htuple *IsConnected)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(14,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCT(ph,0,IsConnected);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCT(ph,0,IsConnected,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_Close(const Htuple KinesisHandle)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(15,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_Open(const Htuple SerialNo, Htuple *KinesisHandle)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(16,&ph);
+  if (err == H_MSG_OK) err = HcStoreICTEnc(ph,0,&SerialNo);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCT(ph,0,KinesisHandle);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCT(ph,0,KinesisHandle,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_GetDeviceInfo(const Htuple SerialNo, Htuple *Description, Htuple *TypeId, Htuple *MotorType)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(17,&ph);
+  if (err == H_MSG_OK) err = HcStoreICTEnc(ph,0,&SerialNo);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCT(ph,0,Description);
+    HcInitOCT(ph,1,TypeId);
+    HcInitOCT(ph,2,MotorType);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCTEnc(ph,0,Description,err);
+  err = HcStoreOCT(ph,1,TypeId,err);
+  err = HcStoreOCT(ph,2,MotorType,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_EnumerateDevices(const Htuple TypeFilter, Htuple *Devices)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(18,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&TypeFilter);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCT(ph,0,Devices);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCTEnc(ph,0,Devices,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Kinesis_SetSimulations(const Htuple Enable)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(19,&ph);
+  if (err == H_MSG_OK) err = HcStoreICT(ph,0,&Enable);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror T_Pi_Close(const Htuple PiHandle)
+{
+  Hproc_handle ph;
+  Herror err = H_MSG_OK;
+
+  err = HcPreCallUser(20,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK)
   {
@@ -58,7 +379,7 @@ HUserExport Herror T_Pi_OpenUsb(const Htuple Description, Htuple *PiHandle)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(1,&ph);
+  err = HcPreCallUser(21,&ph);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,0,&Description);
   if (err == H_MSG_OK)
   {
@@ -74,7 +395,7 @@ HUserExport Herror T_Pi_EnumerateUsb(const Htuple Filter, Htuple *Descriptions)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(2,&ph);
+  err = HcPreCallUser(22,&ph);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,0,&Filter);
   if (err == H_MSG_OK)
   {
@@ -90,7 +411,7 @@ HUserExport Herror T_Pi_QPos(const Htuple PiHandle, const Htuple Axes, Htuple *P
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(3,&ph);
+  err = HcPreCallUser(23,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -107,7 +428,7 @@ HUserExport Herror T_Pi_IsMoving(const Htuple PiHandle, const Htuple Axes, Htupl
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(4,&ph);
+  err = HcPreCallUser(24,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -124,7 +445,7 @@ HUserExport Herror T_Pi_QVel(const Htuple PiHandle, const Htuple Axes, Htuple *V
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(5,&ph);
+  err = HcPreCallUser(25,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -141,7 +462,7 @@ HUserExport Herror T_Pi_Vel(const Htuple PiHandle, const Htuple Axes, const Htup
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(6,&ph);
+  err = HcPreCallUser(26,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK) err = HcStoreICT(ph,2,&Velocity);
@@ -157,7 +478,7 @@ HUserExport Herror T_Pi_IsControllerReady(const Htuple PiHandle, Htuple *Ready)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(7,&ph);
+  err = HcPreCallUser(27,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK)
   {
@@ -173,7 +494,7 @@ HUserExport Herror T_Pi_QFrf(const Htuple PiHandle, const Htuple Axes, Htuple *R
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(8,&ph);
+  err = HcPreCallUser(28,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -190,7 +511,7 @@ HUserExport Herror T_Pi_Frf(const Htuple PiHandle, const Htuple Axes)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(9,&ph);
+  err = HcPreCallUser(29,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -205,7 +526,7 @@ HUserExport Herror T_Pi_Fpl(const Htuple PiHandle, const Htuple Axes)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(10,&ph);
+  err = HcPreCallUser(30,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -220,7 +541,7 @@ HUserExport Herror T_Pi_Fnl(const Htuple PiHandle, const Htuple Axes)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(11,&ph);
+  err = HcPreCallUser(31,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -235,7 +556,7 @@ HUserExport Herror T_Pi_Hlt(const Htuple PiHandle, const Htuple Axes)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(12,&ph);
+  err = HcPreCallUser(32,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -250,7 +571,7 @@ HUserExport Herror T_Pi_Goh(const Htuple PiHandle, const Htuple Axes)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(13,&ph);
+  err = HcPreCallUser(33,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -265,7 +586,7 @@ HUserExport Herror T_Pi_Mvr(const Htuple PiHandle, const Htuple Axes, const Htup
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(14,&ph);
+  err = HcPreCallUser(34,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK) err = HcStoreICT(ph,2,&Positions);
@@ -281,7 +602,7 @@ HUserExport Herror T_Pi_Mov(const Htuple PiHandle, const Htuple Axes, const Htup
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(15,&ph);
+  err = HcPreCallUser(35,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK) err = HcStoreICT(ph,2,&Positions);
@@ -297,7 +618,7 @@ HUserExport Herror T_Pi_Svo(const Htuple PiHandle, const Htuple Axes, const Htup
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(16,&ph);
+  err = HcPreCallUser(36,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Axes);
   if (err == H_MSG_OK) err = HcStoreICT(ph,2,&ServoOn);
@@ -313,7 +634,7 @@ HUserExport Herror T_Pi_IsConnected(const Htuple PiHandle, Htuple *IsConnected)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(17,&ph);
+  err = HcPreCallUser(37,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PiHandle);
   if (err == H_MSG_OK)
   {
@@ -329,7 +650,7 @@ HUserExport Herror T_Pi_OpenTcp(const Htuple Hostname, const Htuple Port, Htuple
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(18,&ph);
+  err = HcPreCallUser(38,&ph);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,0,&Hostname);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Port);
   if (err == H_MSG_OK)
@@ -346,7 +667,7 @@ HUserExport Herror T_Pi_OpenRs232(const Htuple PortNr, const Htuple BaudRate, Ht
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(19,&ph);
+  err = HcPreCallUser(39,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&PortNr);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&BaudRate);
   if (err == H_MSG_OK)
@@ -363,7 +684,7 @@ HUserExport Herror T_Acs_Close(const Htuple AcsHandle)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(20,&ph);
+  err = HcPreCallUser(40,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK)
   {
@@ -377,7 +698,7 @@ HUserExport Herror T_Acs_Open(const Htuple IpAddress, const Htuple Port, Htuple 
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(21,&ph);
+  err = HcPreCallUser(41,&ph);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,0,&IpAddress);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Port);
   if (err == H_MSG_OK)
@@ -394,7 +715,7 @@ HUserExport Herror T_Acs_GetLibraryVersion(Htuple *Version)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(22,&ph);
+  err = HcPreCallUser(42,&ph);
   if (err == H_MSG_OK)
   {
     HcInitOCT(ph,0,Version);
@@ -409,7 +730,7 @@ HUserExport Herror T_Acs_GetErrorString(const Htuple AcsHandle, const Htuple Err
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(23,&ph);
+  err = HcPreCallUser(43,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&ErrorCode);
   if (err == H_MSG_OK)
@@ -426,7 +747,7 @@ HUserExport Herror T_Acs_Transaction(const Htuple AcsHandle, const Htuple Reques
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(24,&ph);
+  err = HcPreCallUser(44,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Request);
   if (err == H_MSG_OK)
@@ -443,7 +764,7 @@ HUserExport Herror T_Acs_Command(const Htuple AcsHandle, const Htuple Command)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(25,&ph);
+  err = HcPreCallUser(45,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,1,&Command);
   if (err == H_MSG_OK)
@@ -458,7 +779,7 @@ HUserExport Herror T_Acs_UnregisterEmergencyStop(void)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(26,&ph);
+  err = HcPreCallUser(46,&ph);
   if (err == H_MSG_OK)
   {
     err = HcCall(ph);
@@ -471,7 +792,7 @@ HUserExport Herror T_Acs_RegisterEmergencyStop(void)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(27,&ph);
+  err = HcPreCallUser(47,&ph);
   if (err == H_MSG_OK)
   {
     err = HcCall(ph);
@@ -484,7 +805,7 @@ HUserExport Herror T_Acs_FaultClearM(const Htuple AcsHandle, const Htuple Axes)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(28,&ph);
+  err = HcPreCallUser(48,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -499,7 +820,7 @@ HUserExport Herror T_Acs_WaitProgramEnd(const Htuple AcsHandle, const Htuple Buf
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(29,&ph);
+  err = HcPreCallUser(49,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Buffer);
   if (err == H_MSG_OK) err = HcStoreICT(ph,2,&Timeout);
@@ -515,7 +836,7 @@ HUserExport Herror T_Acs_StopBuffer(const Htuple AcsHandle, const Htuple Buffer)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(30,&ph);
+  err = HcPreCallUser(50,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Buffer);
   if (err == H_MSG_OK)
@@ -530,7 +851,7 @@ HUserExport Herror T_Acs_RunBuffer(const Htuple AcsHandle, const Htuple Buffer, 
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(31,&ph);
+  err = HcPreCallUser(51,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Buffer);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,2,&Label);
@@ -546,7 +867,7 @@ HUserExport Herror T_Acs_WriteReal(const Htuple AcsHandle, const Htuple NBuf, co
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(32,&ph);
+  err = HcPreCallUser(52,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&NBuf);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,2,&Var);
@@ -567,7 +888,7 @@ HUserExport Herror T_Acs_ReadInteger(const Htuple AcsHandle, const Htuple NBuf, 
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(33,&ph);
+  err = HcPreCallUser(53,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&NBuf);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,2,&Var);
@@ -589,7 +910,7 @@ HUserExport Herror T_Acs_ReadReal(const Htuple AcsHandle, const Htuple NBuf, con
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(34,&ph);
+  err = HcPreCallUser(54,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&NBuf);
   if (err == H_MSG_OK) err = HcStoreICTEnc(ph,2,&Var);
@@ -611,7 +932,7 @@ HUserExport Herror T_Acs_SysInfo(const Htuple AcsHandle, const Htuple Key, Htupl
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(35,&ph);
+  err = HcPreCallUser(55,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Key);
   if (err == H_MSG_OK)
@@ -628,7 +949,7 @@ HUserExport Herror T_Acs_GetTimeout(const Htuple AcsHandle, Htuple *Timeout)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(36,&ph);
+  err = HcPreCallUser(56,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK)
   {
@@ -644,7 +965,7 @@ HUserExport Herror T_Acs_GetMotorState(const Htuple AcsHandle, const Htuple Axis
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(37,&ph);
+  err = HcPreCallUser(57,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axis);
   if (err == H_MSG_OK)
@@ -661,7 +982,7 @@ HUserExport Herror T_Acs_GetAxisState(const Htuple AcsHandle, const Htuple Axis,
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(38,&ph);
+  err = HcPreCallUser(58,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axis);
   if (err == H_MSG_OK)
@@ -678,7 +999,7 @@ HUserExport Herror T_Acs_GetFPosition(const Htuple AcsHandle, const Htuple Axis,
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(39,&ph);
+  err = HcPreCallUser(59,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axis);
   if (err == H_MSG_OK)
@@ -695,7 +1016,7 @@ HUserExport Herror T_Acs_WaitMotorEnabled(const Htuple AcsHandle, const Htuple A
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(40,&ph);
+  err = HcPreCallUser(60,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axis);
   if (err == H_MSG_OK) err = HcStoreICT(ph,2,&State);
@@ -712,7 +1033,7 @@ HUserExport Herror T_Acs_DisableAll(const Htuple AcsHandle)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(41,&ph);
+  err = HcPreCallUser(61,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK)
   {
@@ -726,7 +1047,7 @@ HUserExport Herror T_Acs_DisableM(const Htuple AcsHandle, const Htuple Axes)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(42,&ph);
+  err = HcPreCallUser(62,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -741,7 +1062,7 @@ HUserExport Herror T_Acs_Disable(const Htuple AcsHandle, const Htuple Axis)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(43,&ph);
+  err = HcPreCallUser(63,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axis);
   if (err == H_MSG_OK)
@@ -756,7 +1077,7 @@ HUserExport Herror T_Acs_EnableM(const Htuple AcsHandle, const Htuple Axes)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(44,&ph);
+  err = HcPreCallUser(64,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -771,7 +1092,7 @@ HUserExport Herror T_Acs_Enable(const Htuple AcsHandle, const Htuple Axis)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(45,&ph);
+  err = HcPreCallUser(65,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axis);
   if (err == H_MSG_OK)
@@ -786,7 +1107,7 @@ HUserExport Herror T_Acs_GetVelocity(const Htuple AcsHandle, const Htuple Axis, 
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(46,&ph);
+  err = HcPreCallUser(66,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axis);
   if (err == H_MSG_OK)
@@ -803,7 +1124,7 @@ HUserExport Herror T_Acs_SetVelocity(const Htuple AcsHandle, const Htuple Axis, 
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(47,&ph);
+  err = HcPreCallUser(67,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axis);
   if (err == H_MSG_OK) err = HcStoreICT(ph,2,&Velocity);
@@ -819,7 +1140,7 @@ HUserExport Herror T_Acs_HaltM(const Htuple AcsHandle, const Htuple Axes)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(48,&ph);
+  err = HcPreCallUser(68,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axes);
   if (err == H_MSG_OK)
@@ -834,7 +1155,7 @@ HUserExport Herror T_Acs_Halt(const Htuple AcsHandle, const Htuple Axis)
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(49,&ph);
+  err = HcPreCallUser(69,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axis);
   if (err == H_MSG_OK)
@@ -849,7 +1170,7 @@ HUserExport Herror T_Acs_WaitMotionEnd(const Htuple AcsHandle, const Htuple Axis
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(50,&ph);
+  err = HcPreCallUser(70,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Axis);
   if (err == H_MSG_OK) err = HcStoreICT(ph,2,&Timeout);
@@ -865,7 +1186,7 @@ HUserExport Herror T_Acs_ToPointM(const Htuple AcsHandle, const Htuple Flags, co
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(51,&ph);
+  err = HcPreCallUser(71,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Flags);
   if (err == H_MSG_OK) err = HcStoreICT(ph,2,&Axes);
@@ -882,7 +1203,7 @@ HUserExport Herror T_Acs_ToPoint(const Htuple AcsHandle, const Htuple Flags, con
   Hproc_handle ph;
   Herror err = H_MSG_OK;
 
-  err = HcPreCallUser(52,&ph);
+  err = HcPreCallUser(72,&ph);
   if (err == H_MSG_OK) err = HcStoreICT(ph,0,&AcsHandle);
   if (err == H_MSG_OK) err = HcStoreICT(ph,1,&Flags);
   if (err == H_MSG_OK) err = HcStoreICT(ph,2,&Axis);
@@ -894,11 +1215,297 @@ HUserExport Herror T_Acs_ToPoint(const Htuple AcsHandle, const Htuple Flags, con
   return HcPostCall(ph,err);
 }
 
-HUserExport Herror Pi_Close(Hlong PiHandle)
+HUserExport Herror Kinesis_ClearMessageQueue(Hlong KinesisHandle)
 {
   Hproc_handle ph;
   Herror err;
   err = HcPreCallUser(0,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_GetNextMessage(Hlong KinesisHandle, Hlong *HasMessage, Hlong *MessageType, Hlong *MessageId, Hlong *MessageData)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(1,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCL(ph,0);
+    HcInitOCL(ph,1);
+    HcInitOCL(ph,2);
+    HcInitOCL(ph,3);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCL(ph,0,HasMessage,err);
+  err = HcStoreOCL(ph,1,MessageType,err);
+  err = HcStoreOCL(ph,2,MessageId,err);
+  err = HcStoreOCL(ph,3,MessageData,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_GetStatusBits(Hlong KinesisHandle, Hlong *StatusBits)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(2,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCL(ph,0);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCL(ph,0,StatusBits,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_GetPosition(Hlong KinesisHandle, Hlong *Position)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(3,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCL(ph,0);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCL(ph,0,Position,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_Stop(Hlong KinesisHandle, Hlong Mode)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(4,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK) HcStoreICL(ph,1,Mode);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_MoveRelative(Hlong KinesisHandle, Hlong Displacement)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(5,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK) HcStoreICL(ph,1,Displacement);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_MoveToPosition(Hlong KinesisHandle, Hlong Position)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(6,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK) HcStoreICL(ph,1,Position);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_GetVelParams(Hlong KinesisHandle, Hlong *Acceleration, Hlong *MaxVelocity)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(7,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCL(ph,0);
+    HcInitOCL(ph,1);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCL(ph,0,Acceleration,err);
+  err = HcStoreOCL(ph,1,MaxVelocity,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_SetVelParams(Hlong KinesisHandle, Hlong Acceleration, Hlong MaxVelocity)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(8,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK) HcStoreICL(ph,1,Acceleration);
+  if (err == H_MSG_OK) HcStoreICL(ph,2,MaxVelocity);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_Home(Hlong KinesisHandle)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(9,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_EnableChannel(Hlong KinesisHandle, Hlong Enable)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(10,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK) HcStoreICL(ph,1,Enable);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_StopPolling(Hlong KinesisHandle)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(11,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_StartPolling(Hlong KinesisHandle, Hlong IntervalMs)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(12,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK) HcStoreICL(ph,1,IntervalMs);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_GetHardwareInfo(Hlong KinesisHandle, char *ModelNo, Hlong *TypeId, Hlong *FirmwareVersion)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(13,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCS(ph,0);
+    HcInitOCL(ph,1);
+    HcInitOCL(ph,2);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCSEnc(ph,0,ModelNo,err);
+  err = HcStoreOCL(ph,1,TypeId,err);
+  err = HcStoreOCL(ph,2,FirmwareVersion,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_CheckConnection(Hlong KinesisHandle, Hlong *IsConnected)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(14,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCL(ph,0);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCL(ph,0,IsConnected,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_Close(Hlong KinesisHandle)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(15,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,KinesisHandle);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_Open(const char *SerialNo, Hlong *KinesisHandle)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(16,&ph);
+  if (err == H_MSG_OK) HcStoreICSEnc(ph,0,SerialNo);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCL(ph,0);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCL(ph,0,KinesisHandle,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_GetDeviceInfo(const char *SerialNo, char *Description, Hlong *TypeId, Hlong *MotorType)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(17,&ph);
+  if (err == H_MSG_OK) HcStoreICSEnc(ph,0,SerialNo);
+  if (err == H_MSG_OK)
+  {
+    HcInitOCS(ph,0);
+    HcInitOCL(ph,1);
+    HcInitOCL(ph,2);
+    err = HcCall(ph);
+  }
+  err = HcStoreOCSEnc(ph,0,Description,err);
+  err = HcStoreOCL(ph,1,TypeId,err);
+  err = HcStoreOCL(ph,2,MotorType,err);
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Kinesis_SetSimulations(Hlong Enable)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(19,&ph);
+  if (err == H_MSG_OK) HcStoreICL(ph,0,Enable);
+  if (err == H_MSG_OK)
+  {
+    err = HcCall(ph);
+  }
+  return HcPostCall(ph,err);
+}
+
+HUserExport Herror Pi_Close(Hlong PiHandle)
+{
+  Hproc_handle ph;
+  Herror err;
+  err = HcPreCallUser(20,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,PiHandle);
   if (err == H_MSG_OK)
   {
@@ -911,7 +1518,7 @@ HUserExport Herror Pi_OpenUsb(const char *Description, Hlong *PiHandle)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(1,&ph);
+  err = HcPreCallUser(21,&ph);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,0,Description);
   if (err == H_MSG_OK)
   {
@@ -926,7 +1533,7 @@ HUserExport Herror Pi_IsControllerReady(Hlong PiHandle, Hlong *Ready)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(7,&ph);
+  err = HcPreCallUser(27,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,PiHandle);
   if (err == H_MSG_OK)
   {
@@ -941,7 +1548,7 @@ HUserExport Herror Pi_Frf(Hlong PiHandle, const char *Axes)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(9,&ph);
+  err = HcPreCallUser(29,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,PiHandle);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,1,Axes);
   if (err == H_MSG_OK)
@@ -955,7 +1562,7 @@ HUserExport Herror Pi_Fpl(Hlong PiHandle, const char *Axes)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(10,&ph);
+  err = HcPreCallUser(30,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,PiHandle);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,1,Axes);
   if (err == H_MSG_OK)
@@ -969,7 +1576,7 @@ HUserExport Herror Pi_Fnl(Hlong PiHandle, const char *Axes)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(11,&ph);
+  err = HcPreCallUser(31,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,PiHandle);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,1,Axes);
   if (err == H_MSG_OK)
@@ -983,7 +1590,7 @@ HUserExport Herror Pi_Hlt(Hlong PiHandle, const char *Axes)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(12,&ph);
+  err = HcPreCallUser(32,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,PiHandle);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,1,Axes);
   if (err == H_MSG_OK)
@@ -997,7 +1604,7 @@ HUserExport Herror Pi_Goh(Hlong PiHandle, const char *Axes)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(13,&ph);
+  err = HcPreCallUser(33,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,PiHandle);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,1,Axes);
   if (err == H_MSG_OK)
@@ -1011,7 +1618,7 @@ HUserExport Herror Pi_IsConnected(Hlong PiHandle, Hlong *IsConnected)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(17,&ph);
+  err = HcPreCallUser(37,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,PiHandle);
   if (err == H_MSG_OK)
   {
@@ -1026,7 +1633,7 @@ HUserExport Herror Pi_OpenTcp(const char *Hostname, Hlong Port, Hlong *PiHandle)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(18,&ph);
+  err = HcPreCallUser(38,&ph);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,0,Hostname);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Port);
   if (err == H_MSG_OK)
@@ -1042,7 +1649,7 @@ HUserExport Herror Pi_OpenRs232(Hlong PortNr, Hlong BaudRate, Hlong *PiHandle)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(19,&ph);
+  err = HcPreCallUser(39,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,PortNr);
   if (err == H_MSG_OK) HcStoreICL(ph,1,BaudRate);
   if (err == H_MSG_OK)
@@ -1058,7 +1665,7 @@ HUserExport Herror Acs_Close(Hlong AcsHandle)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(20,&ph);
+  err = HcPreCallUser(40,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK)
   {
@@ -1071,7 +1678,7 @@ HUserExport Herror Acs_Open(const char *IpAddress, Hlong Port, Hlong *AcsHandle)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(21,&ph);
+  err = HcPreCallUser(41,&ph);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,0,IpAddress);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Port);
   if (err == H_MSG_OK)
@@ -1087,7 +1694,7 @@ HUserExport Herror Acs_GetLibraryVersion(Hlong *Version)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(22,&ph);
+  err = HcPreCallUser(42,&ph);
   if (err == H_MSG_OK)
   {
     HcInitOCL(ph,0);
@@ -1101,7 +1708,7 @@ HUserExport Herror Acs_GetErrorString(Hlong AcsHandle, Hlong ErrorCode, char *Er
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(23,&ph);
+  err = HcPreCallUser(43,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,ErrorCode);
   if (err == H_MSG_OK)
@@ -1117,7 +1724,7 @@ HUserExport Herror Acs_Transaction(Hlong AcsHandle, const char *Request, char *R
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(24,&ph);
+  err = HcPreCallUser(44,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,1,Request);
   if (err == H_MSG_OK)
@@ -1133,7 +1740,7 @@ HUserExport Herror Acs_Command(Hlong AcsHandle, const char *Command)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(25,&ph);
+  err = HcPreCallUser(45,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,1,Command);
   if (err == H_MSG_OK)
@@ -1147,7 +1754,7 @@ HUserExport Herror Acs_UnregisterEmergencyStop(void)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(26,&ph);
+  err = HcPreCallUser(46,&ph);
   if (err == H_MSG_OK)
   {
     err = HcCall(ph);
@@ -1159,7 +1766,7 @@ HUserExport Herror Acs_RegisterEmergencyStop(void)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(27,&ph);
+  err = HcPreCallUser(47,&ph);
   if (err == H_MSG_OK)
   {
     err = HcCall(ph);
@@ -1171,7 +1778,7 @@ HUserExport Herror Acs_WaitProgramEnd(Hlong AcsHandle, Hlong Buffer, Hlong Timeo
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(29,&ph);
+  err = HcPreCallUser(49,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Buffer);
   if (err == H_MSG_OK) HcStoreICL(ph,2,Timeout);
@@ -1186,7 +1793,7 @@ HUserExport Herror Acs_StopBuffer(Hlong AcsHandle, Hlong Buffer)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(30,&ph);
+  err = HcPreCallUser(50,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Buffer);
   if (err == H_MSG_OK)
@@ -1200,7 +1807,7 @@ HUserExport Herror Acs_RunBuffer(Hlong AcsHandle, Hlong Buffer, const char *Labe
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(31,&ph);
+  err = HcPreCallUser(51,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Buffer);
   if (err == H_MSG_OK) HcStoreICSEnc(ph,2,Label);
@@ -1215,7 +1822,7 @@ HUserExport Herror Acs_SysInfo(Hlong AcsHandle, Hlong Key, double *Value)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(35,&ph);
+  err = HcPreCallUser(55,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Key);
   if (err == H_MSG_OK)
@@ -1231,7 +1838,7 @@ HUserExport Herror Acs_GetTimeout(Hlong AcsHandle, Hlong *Timeout)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(36,&ph);
+  err = HcPreCallUser(56,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK)
   {
@@ -1246,7 +1853,7 @@ HUserExport Herror Acs_GetMotorState(Hlong AcsHandle, Hlong Axis, Hlong *State)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(37,&ph);
+  err = HcPreCallUser(57,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Axis);
   if (err == H_MSG_OK)
@@ -1262,7 +1869,7 @@ HUserExport Herror Acs_GetAxisState(Hlong AcsHandle, Hlong Axis, Hlong *State)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(38,&ph);
+  err = HcPreCallUser(58,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Axis);
   if (err == H_MSG_OK)
@@ -1278,7 +1885,7 @@ HUserExport Herror Acs_GetFPosition(Hlong AcsHandle, Hlong Axis, double *FPositi
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(39,&ph);
+  err = HcPreCallUser(59,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Axis);
   if (err == H_MSG_OK)
@@ -1294,7 +1901,7 @@ HUserExport Herror Acs_WaitMotorEnabled(Hlong AcsHandle, Hlong Axis, Hlong State
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(40,&ph);
+  err = HcPreCallUser(60,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Axis);
   if (err == H_MSG_OK) HcStoreICL(ph,2,State);
@@ -1310,7 +1917,7 @@ HUserExport Herror Acs_DisableAll(Hlong AcsHandle)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(41,&ph);
+  err = HcPreCallUser(61,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK)
   {
@@ -1323,7 +1930,7 @@ HUserExport Herror Acs_Disable(Hlong AcsHandle, Hlong Axis)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(43,&ph);
+  err = HcPreCallUser(63,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Axis);
   if (err == H_MSG_OK)
@@ -1337,7 +1944,7 @@ HUserExport Herror Acs_Enable(Hlong AcsHandle, Hlong Axis)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(45,&ph);
+  err = HcPreCallUser(65,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Axis);
   if (err == H_MSG_OK)
@@ -1351,7 +1958,7 @@ HUserExport Herror Acs_GetVelocity(Hlong AcsHandle, Hlong Axis, double *Velocity
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(46,&ph);
+  err = HcPreCallUser(66,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Axis);
   if (err == H_MSG_OK)
@@ -1367,7 +1974,7 @@ HUserExport Herror Acs_SetVelocity(Hlong AcsHandle, Hlong Axis, double Velocity)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(47,&ph);
+  err = HcPreCallUser(67,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Axis);
   if (err == H_MSG_OK) HcStoreICD(ph,2,Velocity);
@@ -1382,7 +1989,7 @@ HUserExport Herror Acs_Halt(Hlong AcsHandle, Hlong Axis)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(49,&ph);
+  err = HcPreCallUser(69,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Axis);
   if (err == H_MSG_OK)
@@ -1396,7 +2003,7 @@ HUserExport Herror Acs_WaitMotionEnd(Hlong AcsHandle, Hlong Axis, Hlong Timeout)
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(50,&ph);
+  err = HcPreCallUser(70,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Axis);
   if (err == H_MSG_OK) HcStoreICL(ph,2,Timeout);
@@ -1411,7 +2018,7 @@ HUserExport Herror Acs_ToPoint(Hlong AcsHandle, Hlong Flags, Hlong Axis, double 
 {
   Hproc_handle ph;
   Herror err;
-  err = HcPreCallUser(52,&ph);
+  err = HcPreCallUser(72,&ph);
   if (err == H_MSG_OK) HcStoreICL(ph,0,AcsHandle);
   if (err == H_MSG_OK) HcStoreICL(ph,1,Flags);
   if (err == H_MSG_OK) HcStoreICL(ph,2,Axis);

@@ -51,12 +51,325 @@ Hproc_handle PreCallUser(int proc_index_local)
 
 
 
+#ifdef KinesisClearMessageQueue
+# error An existing macro name conflicts with KinesisClearMessageQueue
+#endif
+HUserExport void HalconCpp::KinesisClearMessageQueue(const HTuple& KinesisHandle)
+{
+  Hproc_handle proc = PreCallUser(0);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisGetNextMessage
+# error An existing macro name conflicts with KinesisGetNextMessage
+#endif
+HUserExport void HalconCpp::KinesisGetNextMessage(const HTuple& KinesisHandle, HTuple* HasMessage, HTuple* MessageType, HTuple* MessageId, HTuple* MessageData)
+{
+  Hproc_handle proc = PreCallUser(1);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::InitOutp(proc,0);
+  HalconAPI::InitOutp(proc,1);
+  HalconAPI::InitOutp(proc,2);
+  HalconAPI::InitOutp(proc,3);
+  HalconAPI::CallProcedure(proc);
+  try
+  {
+    HalconAPI::Load(proc,0,HasMessage);
+    HalconAPI::Load(proc,1,MessageType);
+    HalconAPI::Load(proc,2,MessageId);
+    HalconAPI::Load(proc,3,MessageData);
+  }
+  catch (...)
+  {
+    if (HasMessage)
+      HasMessage->Clear();
+    if (MessageType)
+      MessageType->Clear();
+    if (MessageId)
+      MessageId->Clear();
+    if (MessageData)
+      MessageData->Clear();
+    throw;
+  }
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisGetStatusBits
+# error An existing macro name conflicts with KinesisGetStatusBits
+#endif
+HUserExport void HalconCpp::KinesisGetStatusBits(const HTuple& KinesisHandle, HTuple* StatusBits)
+{
+  Hproc_handle proc = PreCallUser(2);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::InitOutp(proc,0);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::Load(proc,0,StatusBits);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisGetPosition
+# error An existing macro name conflicts with KinesisGetPosition
+#endif
+HUserExport void HalconCpp::KinesisGetPosition(const HTuple& KinesisHandle, HTuple* Position)
+{
+  Hproc_handle proc = PreCallUser(3);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::InitOutp(proc,0);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::Load(proc,0,Position);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisStop
+# error An existing macro name conflicts with KinesisStop
+#endif
+HUserExport void HalconCpp::KinesisStop(const HTuple& KinesisHandle, const HTuple& Mode)
+{
+  Hproc_handle proc = PreCallUser(4);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::Store(proc,1,Mode);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisMoveRelative
+# error An existing macro name conflicts with KinesisMoveRelative
+#endif
+HUserExport void HalconCpp::KinesisMoveRelative(const HTuple& KinesisHandle, const HTuple& Displacement)
+{
+  Hproc_handle proc = PreCallUser(5);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::Store(proc,1,Displacement);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisMoveToPosition
+# error An existing macro name conflicts with KinesisMoveToPosition
+#endif
+HUserExport void HalconCpp::KinesisMoveToPosition(const HTuple& KinesisHandle, const HTuple& Position)
+{
+  Hproc_handle proc = PreCallUser(6);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::Store(proc,1,Position);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisGetVelParams
+# error An existing macro name conflicts with KinesisGetVelParams
+#endif
+HUserExport void HalconCpp::KinesisGetVelParams(const HTuple& KinesisHandle, HTuple* Acceleration, HTuple* MaxVelocity)
+{
+  Hproc_handle proc = PreCallUser(7);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::InitOutp(proc,0);
+  HalconAPI::InitOutp(proc,1);
+  HalconAPI::CallProcedure(proc);
+  try
+  {
+    HalconAPI::Load(proc,0,Acceleration);
+    HalconAPI::Load(proc,1,MaxVelocity);
+  }
+  catch (...)
+  {
+    if (Acceleration)
+      Acceleration->Clear();
+    if (MaxVelocity)
+      MaxVelocity->Clear();
+    throw;
+  }
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisSetVelParams
+# error An existing macro name conflicts with KinesisSetVelParams
+#endif
+HUserExport void HalconCpp::KinesisSetVelParams(const HTuple& KinesisHandle, const HTuple& Acceleration, const HTuple& MaxVelocity)
+{
+  Hproc_handle proc = PreCallUser(8);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::Store(proc,1,Acceleration);
+  HalconAPI::Store(proc,2,MaxVelocity);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisHome
+# error An existing macro name conflicts with KinesisHome
+#endif
+HUserExport void HalconCpp::KinesisHome(const HTuple& KinesisHandle)
+{
+  Hproc_handle proc = PreCallUser(9);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisEnableChannel
+# error An existing macro name conflicts with KinesisEnableChannel
+#endif
+HUserExport void HalconCpp::KinesisEnableChannel(const HTuple& KinesisHandle, const HTuple& Enable)
+{
+  Hproc_handle proc = PreCallUser(10);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::Store(proc,1,Enable);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisStopPolling
+# error An existing macro name conflicts with KinesisStopPolling
+#endif
+HUserExport void HalconCpp::KinesisStopPolling(const HTuple& KinesisHandle)
+{
+  Hproc_handle proc = PreCallUser(11);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisStartPolling
+# error An existing macro name conflicts with KinesisStartPolling
+#endif
+HUserExport void HalconCpp::KinesisStartPolling(const HTuple& KinesisHandle, const HTuple& IntervalMs)
+{
+  Hproc_handle proc = PreCallUser(12);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::Store(proc,1,IntervalMs);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisGetHardwareInfo
+# error An existing macro name conflicts with KinesisGetHardwareInfo
+#endif
+HUserExport void HalconCpp::KinesisGetHardwareInfo(const HTuple& KinesisHandle, HTuple* ModelNo, HTuple* TypeId, HTuple* FirmwareVersion)
+{
+  Hproc_handle proc = PreCallUser(13);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::InitOutp(proc,0);
+  HalconAPI::InitOutp(proc,1);
+  HalconAPI::InitOutp(proc,2);
+  HalconAPI::CallProcedure(proc);
+  try
+  {
+    HalconAPI::LoadEnc(proc,0,ModelNo);
+    HalconAPI::Load(proc,1,TypeId);
+    HalconAPI::Load(proc,2,FirmwareVersion);
+  }
+  catch (...)
+  {
+    if (ModelNo)
+      ModelNo->Clear();
+    if (TypeId)
+      TypeId->Clear();
+    if (FirmwareVersion)
+      FirmwareVersion->Clear();
+    throw;
+  }
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisCheckConnection
+# error An existing macro name conflicts with KinesisCheckConnection
+#endif
+HUserExport void HalconCpp::KinesisCheckConnection(const HTuple& KinesisHandle, HTuple* IsConnected)
+{
+  Hproc_handle proc = PreCallUser(14);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::InitOutp(proc,0);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::Load(proc,0,IsConnected);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisClose
+# error An existing macro name conflicts with KinesisClose
+#endif
+HUserExport void HalconCpp::KinesisClose(const HTuple& KinesisHandle)
+{
+  Hproc_handle proc = PreCallUser(15);
+  HalconAPI::Store(proc,0,KinesisHandle);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisOpen
+# error An existing macro name conflicts with KinesisOpen
+#endif
+HUserExport void HalconCpp::KinesisOpen(const HTuple& SerialNo, HTuple* KinesisHandle)
+{
+  Hproc_handle proc = PreCallUser(16);
+  HalconAPI::StoreEnc(proc,0,SerialNo);
+  HalconAPI::InitOutp(proc,0);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::Load(proc,0,KinesisHandle);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisGetDeviceInfo
+# error An existing macro name conflicts with KinesisGetDeviceInfo
+#endif
+HUserExport void HalconCpp::KinesisGetDeviceInfo(const HTuple& SerialNo, HTuple* Description, HTuple* TypeId, HTuple* MotorType)
+{
+  Hproc_handle proc = PreCallUser(17);
+  HalconAPI::StoreEnc(proc,0,SerialNo);
+  HalconAPI::InitOutp(proc,0);
+  HalconAPI::InitOutp(proc,1);
+  HalconAPI::InitOutp(proc,2);
+  HalconAPI::CallProcedure(proc);
+  try
+  {
+    HalconAPI::LoadEnc(proc,0,Description);
+    HalconAPI::Load(proc,1,TypeId);
+    HalconAPI::Load(proc,2,MotorType);
+  }
+  catch (...)
+  {
+    if (Description)
+      Description->Clear();
+    if (TypeId)
+      TypeId->Clear();
+    if (MotorType)
+      MotorType->Clear();
+    throw;
+  }
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisEnumerateDevices
+# error An existing macro name conflicts with KinesisEnumerateDevices
+#endif
+HUserExport void HalconCpp::KinesisEnumerateDevices(const HTuple& TypeFilter, HTuple* Devices)
+{
+  Hproc_handle proc = PreCallUser(18);
+  HalconAPI::Store(proc,0,TypeFilter);
+  HalconAPI::InitOutp(proc,0);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::LoadEnc(proc,0,Devices);
+  HalconAPI::PostCall(proc);
+}
+
+#ifdef KinesisSetSimulations
+# error An existing macro name conflicts with KinesisSetSimulations
+#endif
+HUserExport void HalconCpp::KinesisSetSimulations(const HTuple& Enable)
+{
+  Hproc_handle proc = PreCallUser(19);
+  HalconAPI::Store(proc,0,Enable);
+  HalconAPI::CallProcedure(proc);
+  HalconAPI::PostCall(proc);
+}
+
 #ifdef PiClose
 # error An existing macro name conflicts with PiClose
 #endif
 HUserExport void HalconCpp::PiClose(const HTuple& PiHandle)
 {
-  Hproc_handle proc = PreCallUser(0);
+  Hproc_handle proc = PreCallUser(20);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::CallProcedure(proc);
   HalconAPI::PostCall(proc);
@@ -67,7 +380,7 @@ HUserExport void HalconCpp::PiClose(const HTuple& PiHandle)
 #endif
 HUserExport void HalconCpp::PiOpenUsb(const HTuple& Description, HTuple* PiHandle)
 {
-  Hproc_handle proc = PreCallUser(1);
+  Hproc_handle proc = PreCallUser(21);
   HalconAPI::StoreEnc(proc,0,Description);
   HalconAPI::InitOutp(proc,0);
   HalconAPI::CallProcedure(proc);
@@ -80,7 +393,7 @@ HUserExport void HalconCpp::PiOpenUsb(const HTuple& Description, HTuple* PiHandl
 #endif
 HUserExport void HalconCpp::PiEnumerateUsb(const HTuple& Filter, HTuple* Descriptions)
 {
-  Hproc_handle proc = PreCallUser(2);
+  Hproc_handle proc = PreCallUser(22);
   HalconAPI::StoreEnc(proc,0,Filter);
   HalconAPI::InitOutp(proc,0);
   HalconAPI::CallProcedure(proc);
@@ -93,7 +406,7 @@ HUserExport void HalconCpp::PiEnumerateUsb(const HTuple& Filter, HTuple* Descrip
 #endif
 HUserExport void HalconCpp::PiQPos(const HTuple& PiHandle, const HTuple& Axes, HTuple* Positions)
 {
-  Hproc_handle proc = PreCallUser(3);
+  Hproc_handle proc = PreCallUser(23);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::InitOutp(proc,0);
@@ -107,7 +420,7 @@ HUserExport void HalconCpp::PiQPos(const HTuple& PiHandle, const HTuple& Axes, H
 #endif
 HUserExport void HalconCpp::PiIsMoving(const HTuple& PiHandle, const HTuple& Axes, HTuple* IsMoving)
 {
-  Hproc_handle proc = PreCallUser(4);
+  Hproc_handle proc = PreCallUser(24);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::InitOutp(proc,0);
@@ -121,7 +434,7 @@ HUserExport void HalconCpp::PiIsMoving(const HTuple& PiHandle, const HTuple& Axe
 #endif
 HUserExport void HalconCpp::PiQVel(const HTuple& PiHandle, const HTuple& Axes, HTuple* Velocity)
 {
-  Hproc_handle proc = PreCallUser(5);
+  Hproc_handle proc = PreCallUser(25);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::InitOutp(proc,0);
@@ -135,7 +448,7 @@ HUserExport void HalconCpp::PiQVel(const HTuple& PiHandle, const HTuple& Axes, H
 #endif
 HUserExport void HalconCpp::PiVel(const HTuple& PiHandle, const HTuple& Axes, const HTuple& Velocity)
 {
-  Hproc_handle proc = PreCallUser(6);
+  Hproc_handle proc = PreCallUser(26);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::Store(proc,2,Velocity);
@@ -148,7 +461,7 @@ HUserExport void HalconCpp::PiVel(const HTuple& PiHandle, const HTuple& Axes, co
 #endif
 HUserExport void HalconCpp::PiIsControllerReady(const HTuple& PiHandle, HTuple* Ready)
 {
-  Hproc_handle proc = PreCallUser(7);
+  Hproc_handle proc = PreCallUser(27);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::InitOutp(proc,0);
   HalconAPI::CallProcedure(proc);
@@ -161,7 +474,7 @@ HUserExport void HalconCpp::PiIsControllerReady(const HTuple& PiHandle, HTuple* 
 #endif
 HUserExport void HalconCpp::PiQFrf(const HTuple& PiHandle, const HTuple& Axes, HTuple* Referenced)
 {
-  Hproc_handle proc = PreCallUser(8);
+  Hproc_handle proc = PreCallUser(28);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::InitOutp(proc,0);
@@ -175,7 +488,7 @@ HUserExport void HalconCpp::PiQFrf(const HTuple& PiHandle, const HTuple& Axes, H
 #endif
 HUserExport void HalconCpp::PiFrf(const HTuple& PiHandle, const HTuple& Axes)
 {
-  Hproc_handle proc = PreCallUser(9);
+  Hproc_handle proc = PreCallUser(29);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::CallProcedure(proc);
@@ -187,7 +500,7 @@ HUserExport void HalconCpp::PiFrf(const HTuple& PiHandle, const HTuple& Axes)
 #endif
 HUserExport void HalconCpp::PiFpl(const HTuple& PiHandle, const HTuple& Axes)
 {
-  Hproc_handle proc = PreCallUser(10);
+  Hproc_handle proc = PreCallUser(30);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::CallProcedure(proc);
@@ -199,7 +512,7 @@ HUserExport void HalconCpp::PiFpl(const HTuple& PiHandle, const HTuple& Axes)
 #endif
 HUserExport void HalconCpp::PiFnl(const HTuple& PiHandle, const HTuple& Axes)
 {
-  Hproc_handle proc = PreCallUser(11);
+  Hproc_handle proc = PreCallUser(31);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::CallProcedure(proc);
@@ -211,7 +524,7 @@ HUserExport void HalconCpp::PiFnl(const HTuple& PiHandle, const HTuple& Axes)
 #endif
 HUserExport void HalconCpp::PiHlt(const HTuple& PiHandle, const HTuple& Axes)
 {
-  Hproc_handle proc = PreCallUser(12);
+  Hproc_handle proc = PreCallUser(32);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::CallProcedure(proc);
@@ -223,7 +536,7 @@ HUserExport void HalconCpp::PiHlt(const HTuple& PiHandle, const HTuple& Axes)
 #endif
 HUserExport void HalconCpp::PiGoh(const HTuple& PiHandle, const HTuple& Axes)
 {
-  Hproc_handle proc = PreCallUser(13);
+  Hproc_handle proc = PreCallUser(33);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::CallProcedure(proc);
@@ -235,7 +548,7 @@ HUserExport void HalconCpp::PiGoh(const HTuple& PiHandle, const HTuple& Axes)
 #endif
 HUserExport void HalconCpp::PiMvr(const HTuple& PiHandle, const HTuple& Axes, const HTuple& Positions)
 {
-  Hproc_handle proc = PreCallUser(14);
+  Hproc_handle proc = PreCallUser(34);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::Store(proc,2,Positions);
@@ -248,7 +561,7 @@ HUserExport void HalconCpp::PiMvr(const HTuple& PiHandle, const HTuple& Axes, co
 #endif
 HUserExport void HalconCpp::PiMov(const HTuple& PiHandle, const HTuple& Axes, const HTuple& Positions)
 {
-  Hproc_handle proc = PreCallUser(15);
+  Hproc_handle proc = PreCallUser(35);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::Store(proc,2,Positions);
@@ -261,7 +574,7 @@ HUserExport void HalconCpp::PiMov(const HTuple& PiHandle, const HTuple& Axes, co
 #endif
 HUserExport void HalconCpp::PiSvo(const HTuple& PiHandle, const HTuple& Axes, const HTuple& ServoOn)
 {
-  Hproc_handle proc = PreCallUser(16);
+  Hproc_handle proc = PreCallUser(36);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::StoreEnc(proc,1,Axes);
   HalconAPI::Store(proc,2,ServoOn);
@@ -274,7 +587,7 @@ HUserExport void HalconCpp::PiSvo(const HTuple& PiHandle, const HTuple& Axes, co
 #endif
 HUserExport void HalconCpp::PiIsConnected(const HTuple& PiHandle, HTuple* IsConnected)
 {
-  Hproc_handle proc = PreCallUser(17);
+  Hproc_handle proc = PreCallUser(37);
   HalconAPI::Store(proc,0,PiHandle);
   HalconAPI::InitOutp(proc,0);
   HalconAPI::CallProcedure(proc);
@@ -287,7 +600,7 @@ HUserExport void HalconCpp::PiIsConnected(const HTuple& PiHandle, HTuple* IsConn
 #endif
 HUserExport void HalconCpp::PiOpenTcp(const HTuple& Hostname, const HTuple& Port, HTuple* PiHandle)
 {
-  Hproc_handle proc = PreCallUser(18);
+  Hproc_handle proc = PreCallUser(38);
   HalconAPI::StoreEnc(proc,0,Hostname);
   HalconAPI::Store(proc,1,Port);
   HalconAPI::InitOutp(proc,0);
@@ -301,7 +614,7 @@ HUserExport void HalconCpp::PiOpenTcp(const HTuple& Hostname, const HTuple& Port
 #endif
 HUserExport void HalconCpp::PiOpenRs232(const HTuple& PortNr, const HTuple& BaudRate, HTuple* PiHandle)
 {
-  Hproc_handle proc = PreCallUser(19);
+  Hproc_handle proc = PreCallUser(39);
   HalconAPI::Store(proc,0,PortNr);
   HalconAPI::Store(proc,1,BaudRate);
   HalconAPI::InitOutp(proc,0);
@@ -315,7 +628,7 @@ HUserExport void HalconCpp::PiOpenRs232(const HTuple& PortNr, const HTuple& Baud
 #endif
 HUserExport void HalconCpp::AcsClose(const HTuple& AcsHandle)
 {
-  Hproc_handle proc = PreCallUser(20);
+  Hproc_handle proc = PreCallUser(40);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::CallProcedure(proc);
   HalconAPI::PostCall(proc);
@@ -326,7 +639,7 @@ HUserExport void HalconCpp::AcsClose(const HTuple& AcsHandle)
 #endif
 HUserExport void HalconCpp::AcsOpen(const HTuple& IpAddress, const HTuple& Port, HTuple* AcsHandle)
 {
-  Hproc_handle proc = PreCallUser(21);
+  Hproc_handle proc = PreCallUser(41);
   HalconAPI::StoreEnc(proc,0,IpAddress);
   HalconAPI::Store(proc,1,Port);
   HalconAPI::InitOutp(proc,0);
@@ -340,7 +653,7 @@ HUserExport void HalconCpp::AcsOpen(const HTuple& IpAddress, const HTuple& Port,
 #endif
 HUserExport void HalconCpp::AcsGetLibraryVersion(HTuple* Version)
 {
-  Hproc_handle proc = PreCallUser(22);
+  Hproc_handle proc = PreCallUser(42);
   HalconAPI::InitOutp(proc,0);
   HalconAPI::CallProcedure(proc);
   HalconAPI::Load(proc,0,Version);
@@ -352,7 +665,7 @@ HUserExport void HalconCpp::AcsGetLibraryVersion(HTuple* Version)
 #endif
 HUserExport void HalconCpp::AcsGetErrorString(const HTuple& AcsHandle, const HTuple& ErrorCode, HTuple* ErrorString)
 {
-  Hproc_handle proc = PreCallUser(23);
+  Hproc_handle proc = PreCallUser(43);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,ErrorCode);
   HalconAPI::InitOutp(proc,0);
@@ -366,7 +679,7 @@ HUserExport void HalconCpp::AcsGetErrorString(const HTuple& AcsHandle, const HTu
 #endif
 HUserExport void HalconCpp::AcsTransaction(const HTuple& AcsHandle, const HTuple& Request, HTuple* Reply)
 {
-  Hproc_handle proc = PreCallUser(24);
+  Hproc_handle proc = PreCallUser(44);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::StoreEnc(proc,1,Request);
   HalconAPI::InitOutp(proc,0);
@@ -380,7 +693,7 @@ HUserExport void HalconCpp::AcsTransaction(const HTuple& AcsHandle, const HTuple
 #endif
 HUserExport void HalconCpp::AcsCommand(const HTuple& AcsHandle, const HTuple& Command)
 {
-  Hproc_handle proc = PreCallUser(25);
+  Hproc_handle proc = PreCallUser(45);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::StoreEnc(proc,1,Command);
   HalconAPI::CallProcedure(proc);
@@ -392,7 +705,7 @@ HUserExport void HalconCpp::AcsCommand(const HTuple& AcsHandle, const HTuple& Co
 #endif
 HUserExport void HalconCpp::AcsUnregisterEmergencyStop()
 {
-  Hproc_handle proc = PreCallUser(26);
+  Hproc_handle proc = PreCallUser(46);
   HalconAPI::CallProcedure(proc);
   HalconAPI::PostCall(proc);
 }
@@ -402,7 +715,7 @@ HUserExport void HalconCpp::AcsUnregisterEmergencyStop()
 #endif
 HUserExport void HalconCpp::AcsRegisterEmergencyStop()
 {
-  Hproc_handle proc = PreCallUser(27);
+  Hproc_handle proc = PreCallUser(47);
   HalconAPI::CallProcedure(proc);
   HalconAPI::PostCall(proc);
 }
@@ -412,7 +725,7 @@ HUserExport void HalconCpp::AcsRegisterEmergencyStop()
 #endif
 HUserExport void HalconCpp::AcsFaultClearM(const HTuple& AcsHandle, const HTuple& Axes)
 {
-  Hproc_handle proc = PreCallUser(28);
+  Hproc_handle proc = PreCallUser(48);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axes);
   HalconAPI::CallProcedure(proc);
@@ -424,7 +737,7 @@ HUserExport void HalconCpp::AcsFaultClearM(const HTuple& AcsHandle, const HTuple
 #endif
 HUserExport void HalconCpp::AcsWaitProgramEnd(const HTuple& AcsHandle, const HTuple& Buffer, const HTuple& Timeout)
 {
-  Hproc_handle proc = PreCallUser(29);
+  Hproc_handle proc = PreCallUser(49);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Buffer);
   HalconAPI::Store(proc,2,Timeout);
@@ -437,7 +750,7 @@ HUserExport void HalconCpp::AcsWaitProgramEnd(const HTuple& AcsHandle, const HTu
 #endif
 HUserExport void HalconCpp::AcsStopBuffer(const HTuple& AcsHandle, const HTuple& Buffer)
 {
-  Hproc_handle proc = PreCallUser(30);
+  Hproc_handle proc = PreCallUser(50);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Buffer);
   HalconAPI::CallProcedure(proc);
@@ -449,7 +762,7 @@ HUserExport void HalconCpp::AcsStopBuffer(const HTuple& AcsHandle, const HTuple&
 #endif
 HUserExport void HalconCpp::AcsRunBuffer(const HTuple& AcsHandle, const HTuple& Buffer, const HTuple& Label)
 {
-  Hproc_handle proc = PreCallUser(31);
+  Hproc_handle proc = PreCallUser(51);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Buffer);
   HalconAPI::StoreEnc(proc,2,Label);
@@ -462,7 +775,7 @@ HUserExport void HalconCpp::AcsRunBuffer(const HTuple& AcsHandle, const HTuple& 
 #endif
 HUserExport void HalconCpp::AcsWriteReal(const HTuple& AcsHandle, const HTuple& NBuf, const HTuple& Var, const HTuple& From1, const HTuple& To1, const HTuple& From2, const HTuple& To2, const HTuple& Values)
 {
-  Hproc_handle proc = PreCallUser(32);
+  Hproc_handle proc = PreCallUser(52);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,NBuf);
   HalconAPI::StoreEnc(proc,2,Var);
@@ -480,7 +793,7 @@ HUserExport void HalconCpp::AcsWriteReal(const HTuple& AcsHandle, const HTuple& 
 #endif
 HUserExport void HalconCpp::AcsReadInteger(const HTuple& AcsHandle, const HTuple& NBuf, const HTuple& Var, const HTuple& From1, const HTuple& To1, const HTuple& From2, const HTuple& To2, HTuple* Values)
 {
-  Hproc_handle proc = PreCallUser(33);
+  Hproc_handle proc = PreCallUser(53);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,NBuf);
   HalconAPI::StoreEnc(proc,2,Var);
@@ -499,7 +812,7 @@ HUserExport void HalconCpp::AcsReadInteger(const HTuple& AcsHandle, const HTuple
 #endif
 HUserExport void HalconCpp::AcsReadReal(const HTuple& AcsHandle, const HTuple& NBuf, const HTuple& Var, const HTuple& From1, const HTuple& To1, const HTuple& From2, const HTuple& To2, HTuple* Values)
 {
-  Hproc_handle proc = PreCallUser(34);
+  Hproc_handle proc = PreCallUser(54);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,NBuf);
   HalconAPI::StoreEnc(proc,2,Var);
@@ -518,7 +831,7 @@ HUserExport void HalconCpp::AcsReadReal(const HTuple& AcsHandle, const HTuple& N
 #endif
 HUserExport void HalconCpp::AcsSysInfo(const HTuple& AcsHandle, const HTuple& Key, HTuple* Value)
 {
-  Hproc_handle proc = PreCallUser(35);
+  Hproc_handle proc = PreCallUser(55);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Key);
   HalconAPI::InitOutp(proc,0);
@@ -532,7 +845,7 @@ HUserExport void HalconCpp::AcsSysInfo(const HTuple& AcsHandle, const HTuple& Ke
 #endif
 HUserExport void HalconCpp::AcsGetTimeout(const HTuple& AcsHandle, HTuple* Timeout)
 {
-  Hproc_handle proc = PreCallUser(36);
+  Hproc_handle proc = PreCallUser(56);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::InitOutp(proc,0);
   HalconAPI::CallProcedure(proc);
@@ -545,7 +858,7 @@ HUserExport void HalconCpp::AcsGetTimeout(const HTuple& AcsHandle, HTuple* Timeo
 #endif
 HUserExport void HalconCpp::AcsGetMotorState(const HTuple& AcsHandle, const HTuple& Axis, HTuple* State)
 {
-  Hproc_handle proc = PreCallUser(37);
+  Hproc_handle proc = PreCallUser(57);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axis);
   HalconAPI::InitOutp(proc,0);
@@ -559,7 +872,7 @@ HUserExport void HalconCpp::AcsGetMotorState(const HTuple& AcsHandle, const HTup
 #endif
 HUserExport void HalconCpp::AcsGetAxisState(const HTuple& AcsHandle, const HTuple& Axis, HTuple* State)
 {
-  Hproc_handle proc = PreCallUser(38);
+  Hproc_handle proc = PreCallUser(58);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axis);
   HalconAPI::InitOutp(proc,0);
@@ -573,7 +886,7 @@ HUserExport void HalconCpp::AcsGetAxisState(const HTuple& AcsHandle, const HTupl
 #endif
 HUserExport void HalconCpp::AcsGetFPosition(const HTuple& AcsHandle, const HTuple& Axis, HTuple* FPosition)
 {
-  Hproc_handle proc = PreCallUser(39);
+  Hproc_handle proc = PreCallUser(59);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axis);
   HalconAPI::InitOutp(proc,0);
@@ -587,7 +900,7 @@ HUserExport void HalconCpp::AcsGetFPosition(const HTuple& AcsHandle, const HTupl
 #endif
 HUserExport void HalconCpp::AcsWaitMotorEnabled(const HTuple& AcsHandle, const HTuple& Axis, const HTuple& State, const HTuple& Timeout)
 {
-  Hproc_handle proc = PreCallUser(40);
+  Hproc_handle proc = PreCallUser(60);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axis);
   HalconAPI::Store(proc,2,State);
@@ -601,7 +914,7 @@ HUserExport void HalconCpp::AcsWaitMotorEnabled(const HTuple& AcsHandle, const H
 #endif
 HUserExport void HalconCpp::AcsDisableAll(const HTuple& AcsHandle)
 {
-  Hproc_handle proc = PreCallUser(41);
+  Hproc_handle proc = PreCallUser(61);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::CallProcedure(proc);
   HalconAPI::PostCall(proc);
@@ -612,7 +925,7 @@ HUserExport void HalconCpp::AcsDisableAll(const HTuple& AcsHandle)
 #endif
 HUserExport void HalconCpp::AcsDisableM(const HTuple& AcsHandle, const HTuple& Axes)
 {
-  Hproc_handle proc = PreCallUser(42);
+  Hproc_handle proc = PreCallUser(62);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axes);
   HalconAPI::CallProcedure(proc);
@@ -624,7 +937,7 @@ HUserExport void HalconCpp::AcsDisableM(const HTuple& AcsHandle, const HTuple& A
 #endif
 HUserExport void HalconCpp::AcsDisable(const HTuple& AcsHandle, const HTuple& Axis)
 {
-  Hproc_handle proc = PreCallUser(43);
+  Hproc_handle proc = PreCallUser(63);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axis);
   HalconAPI::CallProcedure(proc);
@@ -636,7 +949,7 @@ HUserExport void HalconCpp::AcsDisable(const HTuple& AcsHandle, const HTuple& Ax
 #endif
 HUserExport void HalconCpp::AcsEnableM(const HTuple& AcsHandle, const HTuple& Axes)
 {
-  Hproc_handle proc = PreCallUser(44);
+  Hproc_handle proc = PreCallUser(64);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axes);
   HalconAPI::CallProcedure(proc);
@@ -648,7 +961,7 @@ HUserExport void HalconCpp::AcsEnableM(const HTuple& AcsHandle, const HTuple& Ax
 #endif
 HUserExport void HalconCpp::AcsEnable(const HTuple& AcsHandle, const HTuple& Axis)
 {
-  Hproc_handle proc = PreCallUser(45);
+  Hproc_handle proc = PreCallUser(65);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axis);
   HalconAPI::CallProcedure(proc);
@@ -660,7 +973,7 @@ HUserExport void HalconCpp::AcsEnable(const HTuple& AcsHandle, const HTuple& Axi
 #endif
 HUserExport void HalconCpp::AcsGetVelocity(const HTuple& AcsHandle, const HTuple& Axis, HTuple* Velocity)
 {
-  Hproc_handle proc = PreCallUser(46);
+  Hproc_handle proc = PreCallUser(66);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axis);
   HalconAPI::InitOutp(proc,0);
@@ -674,7 +987,7 @@ HUserExport void HalconCpp::AcsGetVelocity(const HTuple& AcsHandle, const HTuple
 #endif
 HUserExport void HalconCpp::AcsSetVelocity(const HTuple& AcsHandle, const HTuple& Axis, const HTuple& Velocity)
 {
-  Hproc_handle proc = PreCallUser(47);
+  Hproc_handle proc = PreCallUser(67);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axis);
   HalconAPI::Store(proc,2,Velocity);
@@ -687,7 +1000,7 @@ HUserExport void HalconCpp::AcsSetVelocity(const HTuple& AcsHandle, const HTuple
 #endif
 HUserExport void HalconCpp::AcsHaltM(const HTuple& AcsHandle, const HTuple& Axes)
 {
-  Hproc_handle proc = PreCallUser(48);
+  Hproc_handle proc = PreCallUser(68);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axes);
   HalconAPI::CallProcedure(proc);
@@ -699,7 +1012,7 @@ HUserExport void HalconCpp::AcsHaltM(const HTuple& AcsHandle, const HTuple& Axes
 #endif
 HUserExport void HalconCpp::AcsHalt(const HTuple& AcsHandle, const HTuple& Axis)
 {
-  Hproc_handle proc = PreCallUser(49);
+  Hproc_handle proc = PreCallUser(69);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axis);
   HalconAPI::CallProcedure(proc);
@@ -711,7 +1024,7 @@ HUserExport void HalconCpp::AcsHalt(const HTuple& AcsHandle, const HTuple& Axis)
 #endif
 HUserExport void HalconCpp::AcsWaitMotionEnd(const HTuple& AcsHandle, const HTuple& Axis, const HTuple& Timeout)
 {
-  Hproc_handle proc = PreCallUser(50);
+  Hproc_handle proc = PreCallUser(70);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Axis);
   HalconAPI::Store(proc,2,Timeout);
@@ -724,7 +1037,7 @@ HUserExport void HalconCpp::AcsWaitMotionEnd(const HTuple& AcsHandle, const HTup
 #endif
 HUserExport void HalconCpp::AcsToPointM(const HTuple& AcsHandle, const HTuple& Flags, const HTuple& Axes, const HTuple& Point)
 {
-  Hproc_handle proc = PreCallUser(51);
+  Hproc_handle proc = PreCallUser(71);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Flags);
   HalconAPI::Store(proc,2,Axes);
@@ -738,7 +1051,7 @@ HUserExport void HalconCpp::AcsToPointM(const HTuple& AcsHandle, const HTuple& F
 #endif
 HUserExport void HalconCpp::AcsToPoint(const HTuple& AcsHandle, const HTuple& Flags, const HTuple& Axis, const HTuple& Point)
 {
-  Hproc_handle proc = PreCallUser(52);
+  Hproc_handle proc = PreCallUser(72);
   HalconAPI::Store(proc,0,AcsHandle);
   HalconAPI::Store(proc,1,Flags);
   HalconAPI::Store(proc,2,Axis);

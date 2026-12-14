@@ -29,6 +29,66 @@ namespace HalconCpp
    * Operators                                                               *
    ***************************************************************************/
 
+//  ISC_ClearMessageQueue()
+HUserExport void KinesisClearMessageQueue(const HTuple& KinesisHandle);
+
+//  ISC_GetNextMessage() HasMessage=1  MessageType/MessageId/MessageData type=2,id=0 type=2,id=1 HasMessage=0 wait  HDevelop 
+HUserExport void KinesisGetNextMessage(const HTuple& KinesisHandle, HTuple* HasMessage, HTuple* MessageType, HTuple* MessageId, HTuple* MessageData);
+
+//  ISC_GetStatusBits()0x00000001/0x02=CW/CCW 0x00000010/0x20=CW/CCW 0x00000200=0x00000400=0x80000000=
+HUserExport void KinesisGetStatusBits(const HTuple& KinesisHandle, HTuple* StatusBits);
+
+//  ISC_GetPosition()
+HUserExport void KinesisGetPosition(const HTuple& KinesisHandle, HTuple* Position);
+
+// Mode=0  ISC_StopProfiled()Mode=1  ISC_StopImmediate()
+HUserExport void KinesisStop(const HTuple& KinesisHandle, const HTuple& Mode);
+
+//  ISC_MoveRelative(Displacement)Displacement /
+HUserExport void KinesisMoveRelative(const HTuple& KinesisHandle, const HTuple& Displacement);
+
+//  ISC_MoveToPosition(Position)Position  0x10/0x20  type=2,id=1
+HUserExport void KinesisMoveToPosition(const HTuple& KinesisHandle, const HTuple& Position);
+
+//  ISC_GetVelParams()
+HUserExport void KinesisGetVelParams(const HTuple& KinesisHandle, HTuple* Acceleration, HTuple* MaxVelocity);
+
+//  ISC_SetVelParams(Acceleration, MaxVelocity)/s^2/s Kinesis 
+HUserExport void KinesisSetVelParams(const HTuple& KinesisHandle, const HTuple& Acceleration, const HTuple& MaxVelocity);
+
+//  ISC_Home() ISC_ClearMessageQueue 0x00000400Homed Kinesis_GetStatusBits  Kinesis_GetNextMessage 
+HUserExport void KinesisHome(const HTuple& KinesisHandle);
+
+//  ISC_EnableChannel() / ISC_DisableChannel()Enable=1 Enable=0  Kinesis_GetStatusBits  0x80000000 
+HUserExport void KinesisEnableChannel(const HTuple& KinesisHandle, const HTuple& Enable);
+
+//  ISC_StopPolling()Kinesis_Close 
+HUserExport void KinesisStopPolling(const HTuple& KinesisHandle);
+
+//  ISC_StartPolling(IntervalMs)/IntervalMs  200
+HUserExport void KinesisStartPolling(const HTuple& KinesisHandle, const HTuple& IntervalMs);
+
+//  ISC_GetHardwareInfoBlock() 'KDC101' ID 
+HUserExport void KinesisGetHardwareInfo(const HTuple& KinesisHandle, HTuple* ModelNo, HTuple* TypeId, HTuple* FirmwareVersion);
+
+//  ISC_CheckConnection() 1=0=
+HUserExport void KinesisCheckConnection(const HTuple& KinesisHandle, HTuple* IsConnected);
+
+//  Kinesis  ISC_StopPolling() + ISC_Close()
+HUserExport void KinesisClose(const HTuple& KinesisHandle);
+
+//  Thorlabs Kinesis  TLI_BuildDeviceList + ISC_Open(SerialNo) + ISC_LoadSettings(SerialNo)SerialNo  '27000001' 0  KinesisHandle  Kinesis_* 
+HUserExport void KinesisOpen(const HTuple& SerialNo, HTuple* KinesisHandle);
+
+//  TLI_GetDeviceInfo() 'KCube DC Servo' ID 0=1=2=3=
+HUserExport void KinesisGetDeviceInfo(const HTuple& SerialNo, HTuple* Description, HTuple* TypeId, HTuple* MotorType);
+
+//  USB  Thorlabs Kinesis  TLI_BuildDeviceList() + TLI_GetDeviceListExt() TLI_GetDeviceListByTypeExt()TypeFilter  ID0=45= LTS/MLJ27=KCube  tuple '27000001' Kinesis_Open
+HUserExport void KinesisEnumerateDevices(const HTuple& TypeFilter, HTuple* Devices);
+
+//  Kinesis  TLI_InitializeSimulations() / TLI_UninitializeSimulations()Enable=1  27000001 Enable=0 
+HUserExport void KinesisSetSimulations(const HTuple& Enable);
+
 //  PI GCS2  PI_CloseConnection
 HUserExport void PiClose(const HTuple& PiHandle);
 

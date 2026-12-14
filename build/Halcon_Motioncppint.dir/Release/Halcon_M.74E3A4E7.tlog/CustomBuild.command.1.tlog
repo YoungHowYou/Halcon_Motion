@@ -4,7 +4,7 @@ cd C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build
 if %errorlevel% neq 0 goto :cmEnd
 C:
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def
+"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone

@@ -110,7 +110,7 @@
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
 "C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/bin/x64-win64/hcomp.exe" -u -M -pHalcon_Motion -len_US C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def
+"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/bin/x64-win64/hcomp.exe" -u -M -pHalcon_Motion -len_US C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -118,14 +118,14 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.idx;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.key;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.num;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.ref;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.sta</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
       <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Generating extension package help files for Halcon_Motion (en_US)</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
 "C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/bin/x64-win64/hcomp.exe" -u -M -pHalcon_Motion -len_US C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def
+"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/bin/x64-win64/hcomp.exe" -u -M -pHalcon_Motion -len_US C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -133,14 +133,14 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.idx;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.key;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.num;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.ref;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.sta</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
       <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Generating extension package help files for Halcon_Motion (en_US)</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
 "C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/bin/x64-win64/hcomp.exe" -u -M -pHalcon_Motion -len_US C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def
+"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/bin/x64-win64/hcomp.exe" -u -M -pHalcon_Motion -len_US C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -148,14 +148,14 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.idx;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.key;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.num;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.ref;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.sta</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
       <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Generating extension package help files for Halcon_Motion (en_US)</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
 "C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/bin/x64-win64/hcomp.exe" -u -M -pHalcon_Motion -len_US C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def
+"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/help "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/bin/x64-win64/hcomp.exe" -u -M -pHalcon_Motion -len_US C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -163,7 +163,7 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.idx;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.key;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.num;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.ref;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\help\operators_en_US.sta</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
     </CustomBuild>

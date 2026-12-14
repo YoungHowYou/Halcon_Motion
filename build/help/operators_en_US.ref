@@ -1,3 +1,396 @@
+Kinesis_ClearMessageQueue(KinesisHandle)
+short.ascii=清空设备消息队列，对应 ISC_ClearMessageQueue()。发新运动命令前清空旧消息，便于准确等待本次运动完成
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+Kinesis_GetNextMessage(KinesisHandle,HasMessage,MessageType,MessageId,MessageData)
+short.ascii=非阻塞读取一条设备消息，对应 ISC_GetNextMessage()。队列有消息时 HasMessage=1 并返回 MessageType/MessageId/MessageData（官方示例：回零完成 type=2,id=0；运动完成 type=2,id=1）；队列空时 HasMessage=0。配合 wait 在 HDevelop 中轮询可避免算子永久阻塞
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=HasMessage
+description.ascii=是否读到消息（1=有，0=队列空）
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+parameter=MessageType
+description.ascii=消息类型（如 2=运动完成消息）
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+parameter=MessageId
+description.ascii=消息 ID（0=回零完成，1=运动完成）
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+parameter=MessageData
+description.ascii=消息携带数据
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_GetStatusBits(KinesisHandle,StatusBits)
+short.ascii=查询最新状态字，对应 ISC_GetStatusBits()。常用位：0x00000001/0x02=CW/CCW 限位，0x00000010/0x20=CW/CCW 运动中，0x00000200=回零中，0x00000400=已回零，0x80000000=通道已使能
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=StatusBits
+description.ascii=状态位掩码（整数，按位与判断）
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_GetPosition(KinesisHandle,Position)
+short.ascii=查询当前位置，对应 ISC_GetPosition()。返回设备脉冲单位位置（需已启动轮询）
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=Position
+description.ascii=当前位置（设备脉冲单位，整数）
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_Stop(KinesisHandle,Mode)
+short.ascii=停止电机运动，Mode=0 对应 ISC_StopProfiled()（按减速度平滑停止），Mode=1 对应 ISC_StopImmediate()（立即急停）
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=Mode
+description.ascii=停止模式（0=平滑停止 ISC_StopProfiled，1=立即停止 ISC_StopImmediate）
+parameter_class=input_control
+type_list=integer
+default_value=0
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_MoveRelative(KinesisHandle,Displacement)
+short.ascii=相对位置运动，对应 ISC_MoveRelative(Displacement)。Displacement 为相对位移（设备脉冲单位，整数，正/负表示方向），异步执行
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=Displacement
+description.ascii=相对位移（设备脉冲单位，整数，带符号）
+parameter_class=input_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_MoveToPosition(KinesisHandle,Position)
+short.ascii=绝对位置运动，对应 ISC_MoveToPosition(Position)。Position 为目标位置（设备脉冲单位，整数），异步执行，到位后状态位 0x10/0x20 清零且消息队列为 type=2,id=1
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=Position
+description.ascii=目标绝对位置（设备脉冲单位，整数）
+parameter_class=input_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_GetVelParams(KinesisHandle,Acceleration,MaxVelocity)
+short.ascii=查询当前加速度和最大速度，对应 ISC_GetVelParams()。返回设备脉冲单位值
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=Acceleration
+description.ascii=当前加速度（设备脉冲单位/s^2）
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+parameter=MaxVelocity
+description.ascii=当前最大速度（设备脉冲单位/s）
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_SetVelParams(KinesisHandle,Acceleration,MaxVelocity)
+short.ascii=设置运动加速度和最大速度，对应 ISC_SetVelParams(Acceleration, MaxVelocity)。参数为设备脉冲单位（脉冲/s^2、脉冲/s），具体换算见 Kinesis 软件中该平台的单位设置
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=Acceleration
+description.ascii=加速度（设备脉冲单位/s^2）
+parameter_class=input_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+parameter=MaxVelocity
+description.ascii=最大速度（设备脉冲单位/s）
+parameter_class=input_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_Home(KinesisHandle)
+short.ascii=执行回零运动，对应 ISC_Home()（内部先调用 ISC_ClearMessageQueue）。运动为异步执行，完成后状态位置 0x00000400（Homed）位，可通过 Kinesis_GetStatusBits 或 Kinesis_GetNextMessage 等待完成
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+Kinesis_EnableChannel(KinesisHandle,Enable)
+short.ascii=使能或下使能电机通道，对应 ISC_EnableChannel() / ISC_DisableChannel()。Enable=1 使能，Enable=0 下使能。使能状态可通过 Kinesis_GetStatusBits 的 0x80000000 位确认
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=Enable
+description.ascii=1=使能（ISC_EnableChannel），0=下使能（ISC_DisableChannel）
+parameter_class=input_control
+type_list=integer
+default_value=1
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_StopPolling(KinesisHandle)
+short.ascii=停止设备内部状态轮询，对应 ISC_StopPolling()。Kinesis_Close 会自动调用，通常无需手动调用
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+Kinesis_StartPolling(KinesisHandle,IntervalMs)
+short.ascii=启动设备内部状态轮询，对应 ISC_StartPolling(IntervalMs)。打开设备后必须启动轮询，否则位置/状态位和消息队列不会更新。IntervalMs 常用 200（毫秒）
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=IntervalMs
+description.ascii=轮询周期（毫秒），常用 200
+parameter_class=input_control
+type_list=integer
+default_value=200
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_GetHardwareInfo(KinesisHandle,ModelNo,TypeId,FirmwareVersion)
+short.ascii=查询设备硬件信息，对应 ISC_GetHardwareInfoBlock()。返回型号字符串（如 'KDC101'）、类型 ID 和固件版本号
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=ModelNo
+description.ascii=设备型号字符串（如 'KDC101'）
+parameter_class=output_control
+type_list=string
+default_type=string
+sem_type=string
+multivalue=false
+parameter=TypeId
+description.ascii=设备类型 ID
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+parameter=FirmwareVersion
+description.ascii=固件版本号
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_CheckConnection(KinesisHandle,IsConnected)
+short.ascii=检查设备连接是否有效，对应 ISC_CheckConnection()。返回 1=已连接，0=未连接
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+parameter=IsConnected
+description.ascii=连接状态（1=已连接，0=未连接）
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_Close(KinesisHandle)
+short.ascii=关闭 Kinesis 设备连接并释放句柄，对应 ISC_StopPolling() + ISC_Close()。关闭后句柄不可再用，句柄析构函数会自动兜底
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=KinesisHandle
+description.ascii=Kinesis_Open 输出的控制器句柄
+parameter_class=input_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+Kinesis_Open(SerialNo,KinesisHandle)
+short.ascii=按序列号打开 Thorlabs Kinesis 设备，对应 TLI_BuildDeviceList + ISC_Open(SerialNo) + ISC_LoadSettings(SerialNo)。SerialNo 为设备序列号字符串（如 '27000001'），返回 0 表示成功并输出 KinesisHandle 句柄，供其余 Kinesis_* 算子使用
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=SerialNo
+description.ascii=设备序列号字符串（如 '27000001'）
+parameter_class=input_control
+type_list=string
+default_type=string
+sem_type=string
+multivalue=false
+parameter=KinesisHandle
+description.ascii=Kinesis 控制器句柄，供其余 Kinesis_* 算子使用，用 Kinesis_Close 或自动析构释放
+parameter_class=output_control
+type_list=handle
+default_type=handle
+sem_type=handle
+multivalue=false
+Kinesis_GetDeviceInfo(SerialNo,Description,TypeId,MotorType)
+short.ascii=免打开设备查询指定序列号设备的信息，对应 TLI_GetDeviceInfo()。返回设备描述（如 'KCube DC Servo'）、类型 ID 和电机类型（0=非电机，1=直流电机，2=步进电机，3=无刷电机）
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=SerialNo
+description.ascii=设备序列号字符串（Kinesis_EnumerateDevices 的输出项）
+parameter_class=input_control
+type_list=string
+default_type=string
+sem_type=string
+multivalue=false
+parameter=Description
+description.ascii=设备描述字符串
+parameter_class=output_control
+type_list=string
+default_type=string
+sem_type=string
+multivalue=false
+parameter=TypeId
+description.ascii=设备类型 ID（如 27=KCube DCServo）
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+parameter=MotorType
+description.ascii=电机类型（0=非电机，1=直流，2=步进，3=无刷）
+parameter_class=output_control
+type_list=integer
+default_type=integer
+sem_type=integer
+multivalue=false
+Kinesis_EnumerateDevices(TypeFilter,Devices)
+short.ascii=扫描并枚举当前通过 USB 连接的 Thorlabs Kinesis 设备，对应 TLI_BuildDeviceList() + TLI_GetDeviceListExt()（或 TLI_GetDeviceListByTypeExt()）。TypeFilter 为设备类型 ID（0=不过滤返回全部；45=集成步进直线台如 LTS/MLJ；27=KCube 直流伺服），输出为设备序列号字符串 tuple（如 '27000001'），可直接传给 Kinesis_Open
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=TypeFilter
+description.ascii=设备类型 ID 过滤（0=全部，27=KCube DCServo，80=KCube Stepper）
+parameter_class=input_control
+type_list=integer
+default_value=0
+default_type=integer
+sem_type=integer
+multivalue=false
+parameter=Devices
+description.ascii=设备序列号字符串 tuple，无设备时为空 tuple
+parameter_class=output_control
+type_list=string
+default_type=string
+sem_type=string
+multivalue=true
+Kinesis_SetSimulations(Enable)
+short.ascii=开关 Kinesis 模拟器（免硬件调试），对应 TLI_InitializeSimulations() / TLI_UninitializeSimulations()。Enable=1 开启模拟器（无需连接真实设备即可用模拟器序列号如 27000001 测试），Enable=0 关闭。需要在枚举和打开设备之前调用
+keywords=UserExtensionsMotionKinesis
+module=0 Foundation
+parameter=Enable
+description.ascii=1=开启模拟器（TLI_InitializeSimulations），0=关闭（TLI_UninitializeSimulations）
+parameter_class=input_control
+type_list=integer
+default_value=1
+default_type=integer
+sem_type=integer
+multivalue=false
 Pi_Close(PiHandle)
 short.ascii=断开 PI GCS2 控制器连接并释放句柄，对应 PI_CloseConnection。句柄析构函数会自动关连接，本算子用于显式提前释放；关闭后句柄不可再用
 keywords=UserExtensionsMotionPI

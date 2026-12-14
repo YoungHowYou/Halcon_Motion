@@ -1,0 +1,857 @@
+Kinesis_SetSimulations<- CHKinesis_SetSimulations[::Enable:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  开关 Kinesis 模拟器（免硬件调试），对应 TLI_InitializeSimulations() / TLI_UninitializeSimulations()。Enable=1 开启模拟器（无需连接真实设备即可用模拟器序列号如 27000001 测试），Enable=0 关闭。需要在枚举和打开设备之前调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  Enable:             input_control;
+  description.english: 1=开启模拟器（TLI_InitializeSimulations），0=关闭（TLI_UninitializeSimulations）;
+  default_type:       integer;
+  default_value:      1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_EnumerateDevices<- CHKinesis_EnumerateDevices[::TypeFilter:Devices]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  扫描并枚举当前通过 USB 连接的 Thorlabs Kinesis 设备，对应 TLI_BuildDeviceList() + TLI_GetDeviceListExt()（或 TLI_GetDeviceListByTypeExt()）。TypeFilter 为设备类型 ID（0=不过滤返回全部；45=集成步进直线台如 LTS/MLJ；27=KCube 直流伺服），输出为设备序列号字符串 tuple（如 '27000001'），可直接传给 Kinesis_Open;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  TypeFilter:         input_control;
+  description.english: 设备类型 ID 过滤（0=全部，27=KCube DCServo，80=KCube Stepper）;
+  default_type:       integer;
+  default_value:      0;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Devices:            output_control;
+  description.english: 设备序列号字符串 tuple，无设备时为空 tuple;
+  default_type:       string;
+  multivalue:         true;
+  sem_type:           string;
+  type_list:          string;
+
+Kinesis_GetDeviceInfo<- CHKinesis_GetDeviceInfo[::SerialNo:Description,TypeId,MotorType]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  免打开设备查询指定序列号设备的信息，对应 TLI_GetDeviceInfo()。返回设备描述（如 'KCube DC Servo'）、类型 ID 和电机类型（0=非电机，1=直流电机，2=步进电机，3=无刷电机）;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  SerialNo:           input_control;
+  description.english: 设备序列号字符串（Kinesis_EnumerateDevices 的输出项）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Description:        output_control;
+  description.english: 设备描述字符串;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  TypeId:             output_control;
+  description.english: 设备类型 ID（如 27=KCube DCServo）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  MotorType:          output_control;
+  description.english: 电机类型（0=非电机，1=直流，2=步进，3=无刷）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_Open<- CHKinesis_Open[::SerialNo:KinesisHandle]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  按序列号打开 Thorlabs Kinesis 设备，对应 TLI_BuildDeviceList + ISC_Open(SerialNo) + ISC_LoadSettings(SerialNo)。SerialNo 为设备序列号字符串（如 '27000001'），返回 0 表示成功并输出 KinesisHandle 句柄，供其余 Kinesis_* 算子使用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  SerialNo:           input_control;
+  description.english: 设备序列号字符串（如 '27000001'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  KinesisHandle:      output_control;
+  description.english: Kinesis 控制器句柄，供其余 Kinesis_* 算子使用，用 Kinesis_Close 或自动析构释放;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+Kinesis_Close<- CHKinesis_Close[::KinesisHandle:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  关闭 Kinesis 设备连接并释放句柄，对应 ISC_StopPolling() + ISC_Close()。关闭后句柄不可再用，句柄析构函数会自动兜底;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+Kinesis_CheckConnection<- CHKinesis_CheckConnection[::KinesisHandle:IsConnected]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  检查设备连接是否有效，对应 ISC_CheckConnection()。返回 1=已连接，0=未连接;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  IsConnected:        output_control;
+  description.english: 连接状态（1=已连接，0=未连接）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_GetHardwareInfo<- CHKinesis_GetHardwareInfo[::KinesisHandle:ModelNo,TypeId,FirmwareVersion]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  查询设备硬件信息，对应 ISC_GetHardwareInfoBlock()。返回型号字符串（如 'KDC101'）、类型 ID 和固件版本号;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  ModelNo:            output_control;
+  description.english: 设备型号字符串（如 'KDC101'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  TypeId:             output_control;
+  description.english: 设备类型 ID;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  FirmwareVersion:    output_control;
+  description.english: 固件版本号;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_StartPolling<- CHKinesis_StartPolling[::KinesisHandle,IntervalMs:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  启动设备内部状态轮询，对应 ISC_StartPolling(IntervalMs)。打开设备后必须启动轮询，否则位置/状态位和消息队列不会更新。IntervalMs 常用 200（毫秒）;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  IntervalMs:         input_control;
+  description.english: 轮询周期（毫秒），常用 200;
+  default_type:       integer;
+  default_value:      200;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_StopPolling<- CHKinesis_StopPolling[::KinesisHandle:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  停止设备内部状态轮询，对应 ISC_StopPolling()。Kinesis_Close 会自动调用，通常无需手动调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+Kinesis_EnableChannel<- CHKinesis_EnableChannel[::KinesisHandle,Enable:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  使能或下使能电机通道，对应 ISC_EnableChannel() / ISC_DisableChannel()。Enable=1 使能，Enable=0 下使能。使能状态可通过 Kinesis_GetStatusBits 的 0x80000000 位确认;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Enable:             input_control;
+  description.english: 1=使能（ISC_EnableChannel），0=下使能（ISC_DisableChannel）;
+  default_type:       integer;
+  default_value:      1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_Home<- CHKinesis_Home[::KinesisHandle:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  执行回零运动，对应 ISC_Home()（内部先调用 ISC_ClearMessageQueue）。运动为异步执行，完成后状态位置 0x00000400（Homed）位，可通过 Kinesis_GetStatusBits 或 Kinesis_GetNextMessage 等待完成;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+Kinesis_SetVelParams<- CHKinesis_SetVelParams[::KinesisHandle,Acceleration,MaxVelocity:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  设置运动加速度和最大速度，对应 ISC_SetVelParams(Acceleration, MaxVelocity)。参数为设备脉冲单位（脉冲/s^2、脉冲/s），具体换算见 Kinesis 软件中该平台的单位设置;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Acceleration:       input_control;
+  description.english: 加速度（设备脉冲单位/s^2）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  MaxVelocity:        input_control;
+  description.english: 最大速度（设备脉冲单位/s）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_GetVelParams<- CHKinesis_GetVelParams[::KinesisHandle:Acceleration,MaxVelocity]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  查询当前加速度和最大速度，对应 ISC_GetVelParams()。返回设备脉冲单位值;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Acceleration:       output_control;
+  description.english: 当前加速度（设备脉冲单位/s^2）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  MaxVelocity:        output_control;
+  description.english: 当前最大速度（设备脉冲单位/s）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_MoveToPosition<- CHKinesis_MoveToPosition[::KinesisHandle,Position:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  绝对位置运动，对应 ISC_MoveToPosition(Position)。Position 为目标位置（设备脉冲单位，整数），异步执行，到位后状态位 0x10/0x20 清零且消息队列为 type=2,id=1;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Position:           input_control;
+  description.english: 目标绝对位置（设备脉冲单位，整数）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_MoveRelative<- CHKinesis_MoveRelative[::KinesisHandle,Displacement:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  相对位置运动，对应 ISC_MoveRelative(Displacement)。Displacement 为相对位移（设备脉冲单位，整数，正/负表示方向），异步执行;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Displacement:       input_control;
+  description.english: 相对位移（设备脉冲单位，整数，带符号）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_Stop<- CHKinesis_Stop[::KinesisHandle,Mode:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  停止电机运动，Mode=0 对应 ISC_StopProfiled()（按减速度平滑停止），Mode=1 对应 ISC_StopImmediate()（立即急停）;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Mode:               input_control;
+  description.english: 停止模式（0=平滑停止 ISC_StopProfiled，1=立即停止 ISC_StopImmediate）;
+  default_type:       integer;
+  default_value:      0;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_GetPosition<- CHKinesis_GetPosition[::KinesisHandle:Position]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  查询当前位置，对应 ISC_GetPosition()。返回设备脉冲单位位置（需已启动轮询）;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Position:           output_control;
+  description.english: 当前位置（设备脉冲单位，整数）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_GetStatusBits<- CHKinesis_GetStatusBits[::KinesisHandle:StatusBits]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  查询最新状态字，对应 ISC_GetStatusBits()。常用位：0x00000001/0x02=CW/CCW 限位，0x00000010/0x20=CW/CCW 运动中，0x00000200=回零中，0x00000400=已回零，0x80000000=通道已使能;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  StatusBits:         output_control;
+  description.english: 状态位掩码（整数，按位与判断）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_GetNextMessage<- CHKinesis_GetNextMessage[::KinesisHandle:HasMessage,MessageType,MessageId,MessageData]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  非阻塞读取一条设备消息，对应 ISC_GetNextMessage()。队列有消息时 HasMessage=1 并返回 MessageType/MessageId/MessageData（官方示例：回零完成 type=2,id=0；运动完成 type=2,id=1）；队列空时 HasMessage=0。配合 wait 在 HDevelop 中轮询可避免算子永久阻塞;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  HasMessage:         output_control;
+  description.english: 是否读到消息（1=有，0=队列空）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  MessageType:        output_control;
+  description.english: 消息类型（如 2=运动完成消息）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  MessageId:          output_control;
+  description.english: 消息 ID（0=回零完成，1=运动完成）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  MessageData:        output_control;
+  description.english: 消息携带数据;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Kinesis_ClearMessageQueue<- CHKinesis_ClearMessageQueue[::KinesisHandle:]
+short.german
+  Motion control (Thorlabs Kinesis).;
+
+short.english
+  清空设备消息队列，对应 ISC_ClearMessageQueue()。发新运动命令前清空旧消息，便于准确等待本次运动完成;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,Kinesis;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  KinesisHandle:      input_control;
+  description.english: Kinesis_Open 输出的控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+

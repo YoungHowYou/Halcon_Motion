@@ -1216,6 +1216,86 @@ toggleLanguage(new_lang,1);return;}
 <dd>写入控制器实数变量，对应 acsc_WriteReal(Handle, NBuf, Var, From1, To1, From2, To2, Values, Wait)。Var/区间语义同 Acs_ReadReal；Values 长度必须与区间元素个数一致（全 -1 时为 1 个标量值），如写软限位 SRLIMIT</dd>
 </dl>
 <dl>
+<dt><a href="Kinesis_CheckConnection.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_CheckConnection</span><span data-if="dotnet" style="display:none;">KinesisCheckConnection</span><span data-if="python" style="display:none;">Kinesis_CheckConnection</span><span data-if="cpp" style="display:none;">KinesisCheckConnection</span><span data-if="c" style="display:none;">Kinesis_CheckConnection</span></code></a></dt>
+<dd>检查设备连接是否有效，对应 ISC_CheckConnection()。返回 1=已连接，0=未连接</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_ClearMessageQueue.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_ClearMessageQueue</span><span data-if="dotnet" style="display:none;">KinesisClearMessageQueue</span><span data-if="python" style="display:none;">Kinesis_ClearMessageQueue</span><span data-if="cpp" style="display:none;">KinesisClearMessageQueue</span><span data-if="c" style="display:none;">Kinesis_ClearMessageQueue</span></code></a></dt>
+<dd>清空设备消息队列，对应 ISC_ClearMessageQueue()。发新运动命令前清空旧消息，便于准确等待本次运动完成</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_Close.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_Close</span><span data-if="dotnet" style="display:none;">KinesisClose</span><span data-if="python" style="display:none;">Kinesis_Close</span><span data-if="cpp" style="display:none;">KinesisClose</span><span data-if="c" style="display:none;">Kinesis_Close</span></code></a></dt>
+<dd>关闭 Kinesis 设备连接并释放句柄，对应 ISC_StopPolling() + ISC_Close()。关闭后句柄不可再用，句柄析构函数会自动兜底</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_EnableChannel.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_EnableChannel</span><span data-if="dotnet" style="display:none;">KinesisEnableChannel</span><span data-if="python" style="display:none;">Kinesis_EnableChannel</span><span data-if="cpp" style="display:none;">KinesisEnableChannel</span><span data-if="c" style="display:none;">Kinesis_EnableChannel</span></code></a></dt>
+<dd>使能或下使能电机通道，对应 ISC_EnableChannel() / ISC_DisableChannel()。Enable=1 使能，Enable=0 下使能。使能状态可通过 Kinesis_GetStatusBits 的 0x80000000 位确认</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_EnumerateDevices.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_EnumerateDevices</span><span data-if="dotnet" style="display:none;">KinesisEnumerateDevices</span><span data-if="python" style="display:none;">Kinesis_EnumerateDevices</span><span data-if="cpp" style="display:none;">KinesisEnumerateDevices</span><span data-if="c" style="display:none;">Kinesis_EnumerateDevices</span></code></a></dt>
+<dd>扫描并枚举当前通过 USB 连接的 Thorlabs Kinesis 设备，对应 TLI_BuildDeviceList() + TLI_GetDeviceListExt()（或 TLI_GetDeviceListByTypeExt()）。TypeFilter 为设备类型 ID（0=不过滤返回全部；45=集成步进直线台如 LTS/MLJ；27=KCube 直流伺服），输出为设备序列号字符串 tuple（如 '27000001'），可直接传给 Kinesis_Open</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_GetDeviceInfo.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_GetDeviceInfo</span><span data-if="dotnet" style="display:none;">KinesisGetDeviceInfo</span><span data-if="python" style="display:none;">Kinesis_GetDeviceInfo</span><span data-if="cpp" style="display:none;">KinesisGetDeviceInfo</span><span data-if="c" style="display:none;">Kinesis_GetDeviceInfo</span></code></a></dt>
+<dd>免打开设备查询指定序列号设备的信息，对应 TLI_GetDeviceInfo()。返回设备描述（如 'KCube DC Servo'）、类型 ID 和电机类型（0=非电机，1=直流电机，2=步进电机，3=无刷电机）</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_GetHardwareInfo.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_GetHardwareInfo</span><span data-if="dotnet" style="display:none;">KinesisGetHardwareInfo</span><span data-if="python" style="display:none;">Kinesis_GetHardwareInfo</span><span data-if="cpp" style="display:none;">KinesisGetHardwareInfo</span><span data-if="c" style="display:none;">Kinesis_GetHardwareInfo</span></code></a></dt>
+<dd>查询设备硬件信息，对应 ISC_GetHardwareInfoBlock()。返回型号字符串（如 'KDC101'）、类型 ID 和固件版本号</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_GetNextMessage.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_GetNextMessage</span><span data-if="dotnet" style="display:none;">KinesisGetNextMessage</span><span data-if="python" style="display:none;">Kinesis_GetNextMessage</span><span data-if="cpp" style="display:none;">KinesisGetNextMessage</span><span data-if="c" style="display:none;">Kinesis_GetNextMessage</span></code></a></dt>
+<dd>非阻塞读取一条设备消息，对应 ISC_GetNextMessage()。队列有消息时 HasMessage=1 并返回 MessageType/MessageId/MessageData（官方示例：回零完成 type=2,id=0；运动完成 type=2,id=1）；队列空时 HasMessage=0。配合 wait 在 HDevelop 中轮询可避免算子永久阻塞</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_GetPosition.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_GetPosition</span><span data-if="dotnet" style="display:none;">KinesisGetPosition</span><span data-if="python" style="display:none;">Kinesis_GetPosition</span><span data-if="cpp" style="display:none;">KinesisGetPosition</span><span data-if="c" style="display:none;">Kinesis_GetPosition</span></code></a></dt>
+<dd>查询当前位置，对应 ISC_GetPosition()。返回设备脉冲单位位置（需已启动轮询）</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_GetStatusBits.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_GetStatusBits</span><span data-if="dotnet" style="display:none;">KinesisGetStatusBits</span><span data-if="python" style="display:none;">Kinesis_GetStatusBits</span><span data-if="cpp" style="display:none;">KinesisGetStatusBits</span><span data-if="c" style="display:none;">Kinesis_GetStatusBits</span></code></a></dt>
+<dd>查询最新状态字，对应 ISC_GetStatusBits()。常用位：0x00000001/0x02=CW/CCW 限位，0x00000010/0x20=CW/CCW 运动中，0x00000200=回零中，0x00000400=已回零，0x80000000=通道已使能</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_GetVelParams.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_GetVelParams</span><span data-if="dotnet" style="display:none;">KinesisGetVelParams</span><span data-if="python" style="display:none;">Kinesis_GetVelParams</span><span data-if="cpp" style="display:none;">KinesisGetVelParams</span><span data-if="c" style="display:none;">Kinesis_GetVelParams</span></code></a></dt>
+<dd>查询当前加速度和最大速度，对应 ISC_GetVelParams()。返回设备脉冲单位值</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_Home.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_Home</span><span data-if="dotnet" style="display:none;">KinesisHome</span><span data-if="python" style="display:none;">Kinesis_Home</span><span data-if="cpp" style="display:none;">KinesisHome</span><span data-if="c" style="display:none;">Kinesis_Home</span></code></a></dt>
+<dd>执行回零运动，对应 ISC_Home()（内部先调用 ISC_ClearMessageQueue）。运动为异步执行，完成后状态位置 0x00000400（Homed）位，可通过 Kinesis_GetStatusBits 或 Kinesis_GetNextMessage 等待完成</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_MoveRelative.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_MoveRelative</span><span data-if="dotnet" style="display:none;">KinesisMoveRelative</span><span data-if="python" style="display:none;">Kinesis_MoveRelative</span><span data-if="cpp" style="display:none;">KinesisMoveRelative</span><span data-if="c" style="display:none;">Kinesis_MoveRelative</span></code></a></dt>
+<dd>相对位置运动，对应 ISC_MoveRelative(Displacement)。Displacement 为相对位移（设备脉冲单位，整数，正/负表示方向），异步执行</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_MoveToPosition.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_MoveToPosition</span><span data-if="dotnet" style="display:none;">KinesisMoveToPosition</span><span data-if="python" style="display:none;">Kinesis_MoveToPosition</span><span data-if="cpp" style="display:none;">KinesisMoveToPosition</span><span data-if="c" style="display:none;">Kinesis_MoveToPosition</span></code></a></dt>
+<dd>绝对位置运动，对应 ISC_MoveToPosition(Position)。Position 为目标位置（设备脉冲单位，整数），异步执行，到位后状态位 0x10/0x20 清零且消息队列为 type=2,id=1</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_Open.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_Open</span><span data-if="dotnet" style="display:none;">KinesisOpen</span><span data-if="python" style="display:none;">Kinesis_Open</span><span data-if="cpp" style="display:none;">KinesisOpen</span><span data-if="c" style="display:none;">Kinesis_Open</span></code></a></dt>
+<dd>按序列号打开 Thorlabs Kinesis 设备，对应 TLI_BuildDeviceList + ISC_Open(SerialNo) + ISC_LoadSettings(SerialNo)。SerialNo 为设备序列号字符串（如 '27000001'），返回 0 表示成功并输出 KinesisHandle 句柄，供其余 Kinesis_* 算子使用</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_SetSimulations.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_SetSimulations</span><span data-if="dotnet" style="display:none;">KinesisSetSimulations</span><span data-if="python" style="display:none;">Kinesis_SetSimulations</span><span data-if="cpp" style="display:none;">KinesisSetSimulations</span><span data-if="c" style="display:none;">Kinesis_SetSimulations</span></code></a></dt>
+<dd>开关 Kinesis 模拟器（免硬件调试），对应 TLI_InitializeSimulations() / TLI_UninitializeSimulations()。Enable=1 开启模拟器（无需连接真实设备即可用模拟器序列号如 27000001 测试），Enable=0 关闭。需要在枚举和打开设备之前调用</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_SetVelParams.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_SetVelParams</span><span data-if="dotnet" style="display:none;">KinesisSetVelParams</span><span data-if="python" style="display:none;">Kinesis_SetVelParams</span><span data-if="cpp" style="display:none;">KinesisSetVelParams</span><span data-if="c" style="display:none;">Kinesis_SetVelParams</span></code></a></dt>
+<dd>设置运动加速度和最大速度，对应 ISC_SetVelParams(Acceleration, MaxVelocity)。参数为设备脉冲单位（脉冲/s^2、脉冲/s），具体换算见 Kinesis 软件中该平台的单位设置</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_StartPolling.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_StartPolling</span><span data-if="dotnet" style="display:none;">KinesisStartPolling</span><span data-if="python" style="display:none;">Kinesis_StartPolling</span><span data-if="cpp" style="display:none;">KinesisStartPolling</span><span data-if="c" style="display:none;">Kinesis_StartPolling</span></code></a></dt>
+<dd>启动设备内部状态轮询，对应 ISC_StartPolling(IntervalMs)。打开设备后必须启动轮询，否则位置/状态位和消息队列不会更新。IntervalMs 常用 200（毫秒）</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_Stop.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_Stop</span><span data-if="dotnet" style="display:none;">KinesisStop</span><span data-if="python" style="display:none;">Kinesis_Stop</span><span data-if="cpp" style="display:none;">KinesisStop</span><span data-if="c" style="display:none;">Kinesis_Stop</span></code></a></dt>
+<dd>停止电机运动，Mode=0 对应 ISC_StopProfiled()（按减速度平滑停止），Mode=1 对应 ISC_StopImmediate()（立即急停）</dd>
+</dl>
+<dl>
+<dt><a href="Kinesis_StopPolling.html"><code><span data-if="hdevelop" style="display:inline;">Kinesis_StopPolling</span><span data-if="dotnet" style="display:none;">KinesisStopPolling</span><span data-if="python" style="display:none;">Kinesis_StopPolling</span><span data-if="cpp" style="display:none;">KinesisStopPolling</span><span data-if="c" style="display:none;">Kinesis_StopPolling</span></code></a></dt>
+<dd>停止设备内部状态轮询，对应 ISC_StopPolling()。Kinesis_Close 会自动调用，通常无需手动调用</dd>
+</dl>
+<dl>
 <dt><a href="Pi_Close.html"><code><span data-if="hdevelop" style="display:inline;">Pi_Close</span><span data-if="dotnet" style="display:none;">PiClose</span><span data-if="python" style="display:none;">Pi_Close</span><span data-if="cpp" style="display:none;">PiClose</span><span data-if="c" style="display:none;">Pi_Close</span></code></a></dt>
 <dd>断开 PI GCS2 控制器连接并释放句柄，对应 PI_CloseConnection。句柄析构函数会自动关连接，本算子用于显式提前释放；关闭后句柄不可再用</dd>
 </dl>

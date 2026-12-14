@@ -13,15 +13,24 @@
     <ClCompile Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\source\Halcon_PI.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\source\Halcon_Kinesis.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include\Halcon_ACS.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include\Halcon_Kinesis.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include\Halcon_PI.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def">

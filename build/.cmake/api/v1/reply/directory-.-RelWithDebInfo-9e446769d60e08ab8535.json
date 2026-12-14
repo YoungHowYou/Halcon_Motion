@@ -1,0 +1,254 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install",
+			"HALCON_AddExtensionPackage"
+		],
+		"files" : 
+		[
+			"C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/examples/cmake/UseHALCON.cmake",
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 51,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 316,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 363,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 473,
+				"parent" : 1
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 12
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 2,
+			"component" : "Unspecified",
+			"destination" : "Halcon_Motion/help",
+			"paths" : 
+			[
+				"build/help/operators_en_US.idx",
+				"build/help/operators_en_US.key",
+				"build/help/operators_en_US.num",
+				"build/help/operators_en_US.ref",
+				"build/help/operators_en_US.sta"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 3,
+			"component" : "Unspecified",
+			"destination" : "Halcon_Motion/doc/html/reference",
+			"paths" : 
+			[
+				"build/doc/html/reference/index.html",
+				"build/doc/html/reference/index_by_name.html",
+				"build/doc/html/reference/index_classes.html",
+				"build/doc/html/reference/Acs_GetLibraryVersion.html",
+				"build/doc/html/reference/Acs_Open.html",
+				"build/doc/html/reference/Acs_Close.html",
+				"build/doc/html/reference/Acs_ToPoint.html",
+				"build/doc/html/reference/Acs_ToPointM.html",
+				"build/doc/html/reference/Acs_WaitMotionEnd.html",
+				"build/doc/html/reference/Acs_Halt.html",
+				"build/doc/html/reference/Acs_HaltM.html",
+				"build/doc/html/reference/Acs_SetVelocity.html",
+				"build/doc/html/reference/Acs_GetVelocity.html",
+				"build/doc/html/reference/Acs_Enable.html",
+				"build/doc/html/reference/Acs_EnableM.html",
+				"build/doc/html/reference/Acs_Disable.html",
+				"build/doc/html/reference/Acs_DisableM.html",
+				"build/doc/html/reference/Acs_DisableAll.html",
+				"build/doc/html/reference/Acs_WaitMotorEnabled.html",
+				"build/doc/html/reference/Acs_GetFPosition.html",
+				"build/doc/html/reference/Acs_GetAxisState.html",
+				"build/doc/html/reference/Acs_GetMotorState.html",
+				"build/doc/html/reference/Acs_GetTimeout.html",
+				"build/doc/html/reference/Acs_SysInfo.html",
+				"build/doc/html/reference/Acs_ReadReal.html",
+				"build/doc/html/reference/Acs_ReadInteger.html",
+				"build/doc/html/reference/Acs_WriteReal.html",
+				"build/doc/html/reference/Acs_RunBuffer.html",
+				"build/doc/html/reference/Acs_StopBuffer.html",
+				"build/doc/html/reference/Acs_WaitProgramEnd.html",
+				"build/doc/html/reference/Acs_FaultClearM.html",
+				"build/doc/html/reference/Acs_RegisterEmergencyStop.html",
+				"build/doc/html/reference/Acs_UnregisterEmergencyStop.html",
+				"build/doc/html/reference/Acs_Command.html",
+				"build/doc/html/reference/Acs_Transaction.html",
+				"build/doc/html/reference/Acs_GetErrorString.html",
+				"build/doc/html/reference/Pi_EnumerateUsb.html",
+				"build/doc/html/reference/Pi_OpenUsb.html",
+				"build/doc/html/reference/Pi_Close.html",
+				"build/doc/html/reference/Pi_OpenRs232.html",
+				"build/doc/html/reference/Pi_OpenTcp.html",
+				"build/doc/html/reference/Pi_IsConnected.html",
+				"build/doc/html/reference/Pi_Svo.html",
+				"build/doc/html/reference/Pi_Mov.html",
+				"build/doc/html/reference/Pi_Mvr.html",
+				"build/doc/html/reference/Pi_Goh.html",
+				"build/doc/html/reference/Pi_Hlt.html",
+				"build/doc/html/reference/Pi_Fnl.html",
+				"build/doc/html/reference/Pi_Fpl.html",
+				"build/doc/html/reference/Pi_Frf.html",
+				"build/doc/html/reference/Pi_QFrf.html",
+				"build/doc/html/reference/Pi_IsControllerReady.html",
+				"build/doc/html/reference/Pi_Vel.html",
+				"build/doc/html/reference/Pi_QVel.html",
+				"build/doc/html/reference/Pi_IsMoving.html",
+				"build/doc/html/reference/Pi_QPos.html",
+				"build/doc/html/reference/Kinesis_SetSimulations.html",
+				"build/doc/html/reference/Kinesis_EnumerateDevices.html",
+				"build/doc/html/reference/Kinesis_GetDeviceInfo.html",
+				"build/doc/html/reference/Kinesis_Open.html",
+				"build/doc/html/reference/Kinesis_Close.html",
+				"build/doc/html/reference/Kinesis_CheckConnection.html",
+				"build/doc/html/reference/Kinesis_GetHardwareInfo.html",
+				"build/doc/html/reference/Kinesis_StartPolling.html",
+				"build/doc/html/reference/Kinesis_StopPolling.html",
+				"build/doc/html/reference/Kinesis_EnableChannel.html",
+				"build/doc/html/reference/Kinesis_Home.html",
+				"build/doc/html/reference/Kinesis_SetVelParams.html",
+				"build/doc/html/reference/Kinesis_GetVelParams.html",
+				"build/doc/html/reference/Kinesis_MoveToPosition.html",
+				"build/doc/html/reference/Kinesis_MoveRelative.html",
+				"build/doc/html/reference/Kinesis_Stop.html",
+				"build/doc/html/reference/Kinesis_GetPosition.html",
+				"build/doc/html/reference/Kinesis_GetStatusBits.html",
+				"build/doc/html/reference/Kinesis_GetNextMessage.html",
+				"build/doc/html/reference/Kinesis_ClearMessageQueue.html",
+				"build/doc/html/reference/HMOTION.html",
+				"build/doc/html/reference/toc_userextensions.html"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "Halcon_Motion/lib/x64-win64",
+			"paths" : 
+			[
+				"C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/bin/RelWithDebInfo/Halcon_Motion.lib"
+			],
+			"targetId" : "Halcon_Motion::@6890427a1f51a3e7e1df",
+			"targetIndex" : 1,
+			"targetIsImportLibrary" : true,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "Halcon_Motion/bin/x64-win64",
+			"paths" : 
+			[
+				"C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/bin/RelWithDebInfo/Halcon_Motion.dll"
+			],
+			"targetId" : "Halcon_Motion::@6890427a1f51a3e7e1df",
+			"targetIndex" : 1,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "Halcon_Motion/lib/x64-win64",
+			"paths" : 
+			[
+				"C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/bin/RelWithDebInfo/Halcon_Motionc.lib"
+			],
+			"targetId" : "Halcon_Motioncint::@6890427a1f51a3e7e1df",
+			"targetIndex" : 5,
+			"targetIsImportLibrary" : true,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "Halcon_Motion/bin/x64-win64",
+			"paths" : 
+			[
+				"C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/bin/RelWithDebInfo/Halcon_Motionc.dll"
+			],
+			"targetId" : "Halcon_Motioncint::@6890427a1f51a3e7e1df",
+			"targetIndex" : 5,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "Halcon_Motion/include",
+			"paths" : 
+			[
+				"build/HCHalcon_Motion.h"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "Halcon_Motion/lib/x64-win64",
+			"paths" : 
+			[
+				"C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/bin/RelWithDebInfo/Halcon_Motioncpp.lib"
+			],
+			"targetId" : "Halcon_Motioncppint::@6890427a1f51a3e7e1df",
+			"targetIndex" : 6,
+			"targetIsImportLibrary" : true,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "Halcon_Motion/bin/x64-win64",
+			"paths" : 
+			[
+				"C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/bin/RelWithDebInfo/Halcon_Motioncpp.dll"
+			],
+			"targetId" : "Halcon_Motioncppint::@6890427a1f51a3e7e1df",
+			"targetIndex" : 6,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "Halcon_Motion/include",
+			"paths" : 
+			[
+				"build/HCPPHalcon_Motion.h"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	}
+}

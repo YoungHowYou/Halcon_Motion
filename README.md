@@ -6,6 +6,7 @@ HALCON 扩展包：运动控制（电机）控制算子，基于厂家原生 SDK
 |---|---|---|---|---|
 | `Acs_*` | ACS SPiiPlus 运动控制器 | Ethernet TCP（默认端口 701） | `3rd/Motion/ACS_SPiiPlus/ACSC.h` + `ACSCL_x64.LIB` | `0xC0FFEF10`（AcsController） |
 | `Pi_*` | Physik Instrumente GCS2（如 C-884） | USB（预留 RS232 / TCP:50000） | `3rd/Motion/PI_GCS2/PI_GCS2_DLL.h` + `PI_GCS2_DLL_x64.lib` | `0xC0FFEF11`（PiController） |
+| `Kinesis_*` | Thorlabs Kinesis（最小单元：集成步进直线台 LTS/MLJ 等 `ISC_*`，对齐 jig `orion_unified` 分支） | USB（按序列号寻址，如 `'27000001'`） | `3rd/Motion/Thorlabs/Kinesis/Thorlabs.MotionControl.KCube.DCServo.h` + 同名 `.lib` | `0xC0FFEF12`（KinesisController） |
 
 第三方库来源：`C:\Users\haoyu.yang\Desktop\MotionLib`（已拷贝进 `3rd/Motion/`，包目录自包含）。
 
@@ -113,6 +114,40 @@ ACS 轴列表传整数 tuple（supply 转成厂商约定的 -1 结尾数组）�
 刻意不暴露：`PI_InterfaceSetupDlg`（GUI 弹窗不适合算子场景）；`acsc_GetLastError` / `PI_GetError`
 / `PI_TranslateError` 已内置于错误通路（厂商错误文本自动挂到 31000，经 `get_extended_error_info` 可查）。
 
+### Thorlabs Kinesis 模块（`def/Halcon_Kinesis.def`，20 个算子，最小单元，集成步进电机 `ISC_*`）
+
+薄封装 `ISC_*` / `TLI_*` C API（源自 `mloptic/jig` `orion_unified` 分支 `MLThorlabsController1D` 同款库，用于显微镜头 Z 轴对焦）。位置、速度、加速度均为**设备脉冲单位（整数）**，需已启动轮询才会刷新。
+
+| 算子 | 厂商 API | 说明 |
+|---|---|---|
+| `Kinesis_SetSimulations(:: Enable)` | `TLI_InitializeSimulations` / `TLI_UninitializeSimulations` | 开关模拟器（免硬件调试，枚举前调用） |
+| `Kinesis_EnumerateDevices(:: TypeFilter : Devices)` | `TLI_BuildDeviceList` + `TLI_GetDeviceListExt` / `ByTypeExt` | 枚举序列号（TypeFilter：0=全部，45=集成步进直线台（LTS/MLJ），27=KCube DCServo） |
+| `Kinesis_GetDeviceInfo(:: SerialNo : Description, TypeId, MotorType)` | `TLI_GetDeviceInfo` | 免打开设备查描述/类型 |
+| `Kinesis_Open(:: SerialNo : KinesisHandle)` | `ISC_Open` + `ISC_LoadSettings` | 按序列号打开并加载 Kinesis 平台参数 |
+| `Kinesis_Close(:: KinesisHandle)` | `ISC_StopPolling` + `ISC_Close` | 停止轮询并关闭句柄 |
+| `Kinesis_CheckConnection(:: KinesisHandle : IsConnected)` | `ISC_CheckConnection` | 连接状态 |
+| `Kinesis_GetHardwareInfo(:: KinesisHandle : ModelNo, TypeId, FirmwareVersion)` | `ISC_GetHardwareInfoBlock` | 型号/类型/固件版本 |
+| `Kinesis_StartPolling(:: KinesisHandle, IntervalMs)` | `ISC_StartPolling` | 启动状态轮询（常用 200ms） |
+| `Kinesis_StopPolling(:: KinesisHandle)` | `ISC_StopPolling` | 停止轮询 |
+| `Kinesis_EnableChannel(:: KinesisHandle, Enable)` | `ISC_EnableChannel` / `ISC_DisableChannel` | 使能/下使能 |
+| `Kinesis_Home(:: KinesisHandle)` | `ISC_ClearMessageQueue` + `ISC_Home` | 回零 |
+| `Kinesis_SetVelParams(:: KinesisHandle, Acceleration, MaxVelocity)` | `ISC_SetVelParams` | 设加速度/最大速度 |
+| `Kinesis_GetVelParams(:: KinesisHandle : Acceleration, MaxVelocity)` | `ISC_GetVelParams` | 查加速度/最大速度 |
+| `Kinesis_MoveToPosition(:: KinesisHandle, Position)` | `ISC_MoveToPosition` | 绝对运动（整数脉冲） |
+| `Kinesis_MoveRelative(:: KinesisHandle, Displacement)` | `ISC_MoveRelative` | 相对运动（整数脉冲，带符号） |
+| `Kinesis_Stop(:: KinesisHandle, Mode)` | `ISC_StopProfiled` / `ISC_StopImmediate` | 停止（0=平滑，1=立即） |
+| `Kinesis_GetPosition(:: KinesisHandle : Position)` | `ISC_GetPosition` | 查当前位置 |
+| `Kinesis_GetStatusBits(:: KinesisHandle : StatusBits)` | `ISC_GetStatusBits` | 状态字（0x10/0x20 运动，0x400 已回零，0x80000000 已使能） |
+| `Kinesis_GetNextMessage(:: KinesisHandle : HasMessage, MessageType, MessageId, MessageData)` | `ISC_GetNextMessage` | 非阻塞读消息（回零完成 type=2,id=0；运动完成 type=2,id=1） |
+| `Kinesis_ClearMessageQueue(:: KinesisHandle)` | `ISC_ClearMessageQueue` | 清空消息队列 |
+
+**Kinesis 运行依赖（已随包自带）**：`bin/` 已包含从 `jig` `orion_unified` 分支提取的官方 x64 运行库
+（`Thorlabs.MotionControl.IntegratedStepperMotors.dll` + `Thorlabs.MotionControl.DeviceManager.dll`，构建时自动从 `3rd/Motion/Thorlabs/Kinesis/` 拷入）。如目标机识别不到 USB 设备，需安装索雷博 **Kinesis** 驱动或 FTDI D2XX 驱动（
+或将安装目录（`C:\Program Files\Thorlabs\Kinesis\`）下的
+`Thorlabs.MotionControl.KCube.DCServo.dll` 和 `Thorlabs.MotionControl.DeviceManager.dll`
+）。官方模拟器若无预置设备配置，枚举列表为空属正常现象；插真机或配置模拟器设备后即可运行。
+若现场使用 MLJ/LTS 等集成步进电机（`ISC_*`，`Thorlabs.MotionControl.IntegratedStepperMotors.dll`），需另扩对应模块。
+
 ## 错误码
 
 | 码 | 含义 |
@@ -147,6 +182,14 @@ delay-load 默认按「exe 目录 → 系统 → PATH」解析、不认包目录
   封装不做额外收紧。
 - `acsc_WaitMotorEnabled` 极短超时（1ms）在电机未使能时也返回 0，同样是厂商行为。
 
+### Kinesis 接入实测记录（2026-12）
+
+- **`.def` 生成导入库时 `LIBRARY` 必须带 `.dll` 后缀**：`lib.exe /def:...` 若写 `LIBRARY "Thorlabs.MotionControl.KCube.DCServo"`（无后缀），
+  链接器会忽略 `/DELAYLOAD:...dll` 并生成**静态导入**（依赖名无 `.dll`），导致 hrun 加载包时报 **Error# 8600**。
+  必须写 `LIBRARY "Thorlabs.MotionControl.KCube.DCServo.dll"`，链接后用 `dumpbin /dependents` 确认其落入 delay-load 节。
+- 官方头文件 `Thorlabs.MotionControl.KCube.DCServo.h` 已内嵌 `TLI_*` 设备管理接口与结构体定义（`#pragma pack(1)` 在 524 行恢复），
+  无需单独的 `DeviceManager.h` 即可编译。
+
 ### 其它教训
 
 - hrun 的 `-P`（pedantic）会把 `<c>` 注释行也报成 invalid program line（24.11 实测，ASCII/中文注释都一样）；
@@ -168,6 +211,7 @@ hrun -v examples/acs_demo.hdev        # 免硬件：库版本号
 hrun -v examples/pi_demo.hdev         # 免硬件：USB 枚举（有设备则连上再断开）
 hrun -v examples/acs_motion_demo.hdev # 需 ACS 控制器：完整运动流程（已对真机验证）
 hrun -v examples/pi_motion_demo.hdev  # 需 PI 控制器：寻参+运动流程
+hrun -v examples/kinesis_demo.hdev    # 需 Kinesis 运行库：模拟器全流程（枚举/回零/运动/读位置）
 ```
 
 `acs_motion_demo.hdev` 已对真机（10.0.0.100）跑通：Open → RunBuffer(2) → WaitProgramEnd →

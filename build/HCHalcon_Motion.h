@@ -23,6 +23,45 @@
 extern "C" {
 #endif
 
+HUserExport Herror T_Kinesis_ClearMessageQueue(const Htuple KinesisHandle);
+HUserExport Herror Kinesis_ClearMessageQueue(Hlong KinesisHandle);
+HUserExport Herror T_Kinesis_GetNextMessage(const Htuple KinesisHandle, Htuple *HasMessage, Htuple *MessageType, Htuple *MessageId, Htuple *MessageData);
+HUserExport Herror Kinesis_GetNextMessage(Hlong KinesisHandle, Hlong *HasMessage, Hlong *MessageType, Hlong *MessageId, Hlong *MessageData);
+HUserExport Herror T_Kinesis_GetStatusBits(const Htuple KinesisHandle, Htuple *StatusBits);
+HUserExport Herror Kinesis_GetStatusBits(Hlong KinesisHandle, Hlong *StatusBits);
+HUserExport Herror T_Kinesis_GetPosition(const Htuple KinesisHandle, Htuple *Position);
+HUserExport Herror Kinesis_GetPosition(Hlong KinesisHandle, Hlong *Position);
+HUserExport Herror T_Kinesis_Stop(const Htuple KinesisHandle, const Htuple Mode);
+HUserExport Herror Kinesis_Stop(Hlong KinesisHandle, Hlong Mode);
+HUserExport Herror T_Kinesis_MoveRelative(const Htuple KinesisHandle, const Htuple Displacement);
+HUserExport Herror Kinesis_MoveRelative(Hlong KinesisHandle, Hlong Displacement);
+HUserExport Herror T_Kinesis_MoveToPosition(const Htuple KinesisHandle, const Htuple Position);
+HUserExport Herror Kinesis_MoveToPosition(Hlong KinesisHandle, Hlong Position);
+HUserExport Herror T_Kinesis_GetVelParams(const Htuple KinesisHandle, Htuple *Acceleration, Htuple *MaxVelocity);
+HUserExport Herror Kinesis_GetVelParams(Hlong KinesisHandle, Hlong *Acceleration, Hlong *MaxVelocity);
+HUserExport Herror T_Kinesis_SetVelParams(const Htuple KinesisHandle, const Htuple Acceleration, const Htuple MaxVelocity);
+HUserExport Herror Kinesis_SetVelParams(Hlong KinesisHandle, Hlong Acceleration, Hlong MaxVelocity);
+HUserExport Herror T_Kinesis_Home(const Htuple KinesisHandle);
+HUserExport Herror Kinesis_Home(Hlong KinesisHandle);
+HUserExport Herror T_Kinesis_EnableChannel(const Htuple KinesisHandle, const Htuple Enable);
+HUserExport Herror Kinesis_EnableChannel(Hlong KinesisHandle, Hlong Enable);
+HUserExport Herror T_Kinesis_StopPolling(const Htuple KinesisHandle);
+HUserExport Herror Kinesis_StopPolling(Hlong KinesisHandle);
+HUserExport Herror T_Kinesis_StartPolling(const Htuple KinesisHandle, const Htuple IntervalMs);
+HUserExport Herror Kinesis_StartPolling(Hlong KinesisHandle, Hlong IntervalMs);
+HUserExport Herror T_Kinesis_GetHardwareInfo(const Htuple KinesisHandle, Htuple *ModelNo, Htuple *TypeId, Htuple *FirmwareVersion);
+HUserExport Herror Kinesis_GetHardwareInfo(Hlong KinesisHandle, char *ModelNo, Hlong *TypeId, Hlong *FirmwareVersion);
+HUserExport Herror T_Kinesis_CheckConnection(const Htuple KinesisHandle, Htuple *IsConnected);
+HUserExport Herror Kinesis_CheckConnection(Hlong KinesisHandle, Hlong *IsConnected);
+HUserExport Herror T_Kinesis_Close(const Htuple KinesisHandle);
+HUserExport Herror Kinesis_Close(Hlong KinesisHandle);
+HUserExport Herror T_Kinesis_Open(const Htuple SerialNo, Htuple *KinesisHandle);
+HUserExport Herror Kinesis_Open(const char *SerialNo, Hlong *KinesisHandle);
+HUserExport Herror T_Kinesis_GetDeviceInfo(const Htuple SerialNo, Htuple *Description, Htuple *TypeId, Htuple *MotorType);
+HUserExport Herror Kinesis_GetDeviceInfo(const char *SerialNo, char *Description, Hlong *TypeId, Hlong *MotorType);
+HUserExport Herror T_Kinesis_EnumerateDevices(const Htuple TypeFilter, Htuple *Devices);
+HUserExport Herror T_Kinesis_SetSimulations(const Htuple Enable);
+HUserExport Herror Kinesis_SetSimulations(Hlong Enable);
 HUserExport Herror T_Pi_Close(const Htuple PiHandle);
 HUserExport Herror Pi_Close(Hlong PiHandle);
 HUserExport Herror T_Pi_OpenUsb(const Htuple Description, Htuple *PiHandle);

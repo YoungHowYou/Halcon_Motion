@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hdevelop file_version="1.2" halcon_version="24.11.3">
+<procedure name="main">
+<body>
+<l>Kinesis_SetSimulations (1)</l>
+<l>Kinesis_EnumerateDevices (0, Devices)</l>
+<l>if (|Devices| &gt; 0)</l>
+<l>Kinesis_GetDeviceInfo (Devices[0], Desc, TypeId, MotorType)</l>
+<l>Kinesis_Open (Devices[0], KHandle)</l>
+<l>Kinesis_StartPolling (KHandle, 50)</l>
+<l>Kinesis_EnableChannel (KHandle, 1)</l>
+<l>Kinesis_Home (KHandle)</l>
+<l>repeat</l>
+<l>Kinesis_GetNextMessage (KHandle, HasMsg, MsgType, MsgId, MsgData)</l>
+<l>wait_seconds (0.05)</l>
+<l>until (HasMsg == 1)</l>
+<l>if (MsgType != 2 or MsgId != 0)</l>
+<l>throw ('Unexpected home message')</l>
+<l>endif</l>
+<l>Kinesis_SetVelParams (KHandle, 50000, 100000)</l>
+<l>Kinesis_GetVelParams (KHandle, Acc, Vel)</l>
+<l>if (Acc != 50000 or Vel != 100000)</l>
+<l>throw ('VelParams mismatch')</l>
+<l>endif</l>
+<l>Kinesis_MoveToPosition (KHandle, 1000)</l>
+<l>repeat</l>
+<l>Kinesis_GetNextMessage (KHandle, HasMsg, MsgType, MsgId, MsgData)</l>
+<l>wait_seconds (0.05)</l>
+<l>until (HasMsg == 1)</l>
+<l>Kinesis_GetPosition (KHandle, Pos)</l>
+<l>if (Pos != 1000)</l>
+<l>throw ('Position mismatch')</l>
+<l>endif</l>
+<l>Kinesis_MoveRelative (KHandle, -250)</l>
+<l>Kinesis_GetPosition (KHandle, Pos2)</l>
+<l>Kinesis_Stop (KHandle, 0)</l>
+<l>Kinesis_EnableChannel (KHandle, 0)</l>
+<l>Kinesis_Close (KHandle)</l>
+<l>endif</l>
+<l>Kinesis_SetSimulations (0)</l>
+</body>
+<docu id="main">
+<parameters/>
+</docu>
+</procedure>
+</hdevelop>

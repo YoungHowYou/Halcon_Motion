@@ -1,4 +1,4 @@
-// Halcon_Motion — ACS SPiiPlus 模块 supply 层
+﻿// Halcon_Motion — ACS SPiiPlus 模块 supply 层
 // 薄封装 1:1 映射厂商 C API（ACSC.h），不发明新语义
 #include "Halcon.h"
 #include "Halcon_ACS.h"
@@ -45,7 +45,8 @@ static FARPROC WINAPI MotionDliHook(unsigned notify, PDelayLoadInfo pdli)
     if (notify == dliFailLoadLib && pdli != NULL && pdli->szDll != NULL)
     {
         if (_stricmp(pdli->szDll, "ACSCL_x64.dll") == 0 ||
-            _stricmp(pdli->szDll, "PI_GCS2_DLL_x64.dll") == 0)
+            _stricmp(pdli->szDll, "PI_GCS2_DLL_x64.dll") == 0 ||
+            _stricmp(pdli->szDll, "Thorlabs.MotionControl.IntegratedStepperMotors.dll") == 0)
         {
             HMODULE h = MotionLoadVendorDll(pdli->szDll);
             if (h != NULL)

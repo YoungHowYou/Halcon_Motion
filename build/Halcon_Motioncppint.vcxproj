@@ -87,7 +87,7 @@
   <PropertyGroup />
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include/halconcpp" /external:I "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include"</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -113,10 +113,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;CMAKE_INTDIR=\"Debug\";Halcon_Motioncppint_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -124,7 +124,7 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <Link>
-      <AdditionalDependencies>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\bin\Halcon_Motion.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus\ACSCL_x64.LIB;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2\PI_GCS2_DLL_x64.lib;delayimp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halcon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalDependencies>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\bin\Halcon_Motion.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus\ACSCL_x64.LIB;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2\PI_GCS2_DLL_x64.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis\Thorlabs.MotionControl.IntegratedStepperMotors.lib;delayimp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halcon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
       <DataExecutionPrevention></DataExecutionPrevention>
@@ -143,7 +143,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include/halconcpp" /external:I "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include"</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -170,10 +170,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"Release\";Halcon_Motioncppint_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -181,7 +181,7 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <Link>
-      <AdditionalDependencies>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\bin\Halcon_Motion.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus\ACSCL_x64.LIB;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2\PI_GCS2_DLL_x64.lib;delayimp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halcon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalDependencies>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\bin\Halcon_Motion.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus\ACSCL_x64.LIB;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2\PI_GCS2_DLL_x64.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis\Thorlabs.MotionControl.IntegratedStepperMotors.lib;delayimp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halcon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
       <DataExecutionPrevention></DataExecutionPrevention>
@@ -200,7 +200,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include/halconcpp" /external:I "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include"</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -227,10 +227,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"MinSizeRel\";Halcon_Motioncppint_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -238,7 +238,7 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <Link>
-      <AdditionalDependencies>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\bin\MinSizeRel\Halcon_Motion.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus\ACSCL_x64.LIB;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2\PI_GCS2_DLL_x64.lib;delayimp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halcon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalDependencies>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\bin\MinSizeRel\Halcon_Motion.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus\ACSCL_x64.LIB;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2\PI_GCS2_DLL_x64.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis\Thorlabs.MotionControl.IntegratedStepperMotors.lib;delayimp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halcon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
       <DataExecutionPrevention></DataExecutionPrevention>
@@ -257,7 +257,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include/halconcpp" /external:I "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include"</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -283,10 +283,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"RelWithDebInfo\";Halcon_Motioncppint_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include\halconcpp;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -294,7 +294,7 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <Link>
-      <AdditionalDependencies>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\bin\RelWithDebInfo\Halcon_Motion.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus\ACSCL_x64.LIB;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2\PI_GCS2_DLL_x64.lib;delayimp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halcon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalDependencies>C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\bin\RelWithDebInfo\Halcon_Motion.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halconcpp.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\ACS_SPiiPlus\ACSCL_x64.LIB;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\PI_GCS2\PI_GCS2_DLL_x64.lib;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\3rd\Motion\Thorlabs\Kinesis\Thorlabs.MotionControl.IntegratedStepperMotors.lib;delayimp.lib;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\lib\x64-win64\halcon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
       <DataExecutionPrevention></DataExecutionPrevention>
@@ -319,7 +319,7 @@ cd C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build
 if %errorlevel% neq 0 goto :cmEnd
 C:
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def
+"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -327,7 +327,7 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\HCPPHalcon_Motion.cpp;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\HCPPHalcon_Motion.h</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
       <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Generating C++ language interface for Halcon_Motion</Message>
@@ -336,7 +336,7 @@ cd C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build
 if %errorlevel% neq 0 goto :cmEnd
 C:
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def
+"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -344,7 +344,7 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\HCPPHalcon_Motion.cpp;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\HCPPHalcon_Motion.h</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
       <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Generating C++ language interface for Halcon_Motion</Message>
@@ -353,7 +353,7 @@ cd C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build
 if %errorlevel% neq 0 goto :cmEnd
 C:
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def
+"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -361,7 +361,7 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\HCPPHalcon_Motion.cpp;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\HCPPHalcon_Motion.h</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
       <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Generating C++ language interface for Halcon_Motion</Message>
@@ -370,7 +370,7 @@ cd C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build
 if %errorlevel% neq 0 goto :cmEnd
 C:
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def
+"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -378,7 +378,7 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_Kinesis.def;C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\HCPPHalcon_Motion.cpp;C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\HCPPHalcon_Motion.h</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
     </CustomBuild>

@@ -1255,6 +1255,106 @@ toggleLanguage(new_lang,1);return;}
 <td>写入控制器实数变量，对应 acsc_WriteReal(Handle, NBuf, Var, From1, To1, From2, To2, Values, Wait)。Var/区间语义同 Acs_ReadReal；Values 长度必须与区间元素个数一致（全 -1 时为 1 个标量值），如写软限位 SRLIMIT</td>
 </tr>
         <tr>
+<td><code><a href="Kinesis_CheckConnection.html">KinesisCheckConnection</a></code></td>
+<td>  </td>
+<td>检查设备连接是否有效，对应 ISC_CheckConnection()。返回 1=已连接，0=未连接</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_ClearMessageQueue.html">KinesisClearMessageQueue</a></code></td>
+<td>  </td>
+<td>清空设备消息队列，对应 ISC_ClearMessageQueue()。发新运动命令前清空旧消息，便于准确等待本次运动完成</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_Close.html">KinesisClose</a></code></td>
+<td>  </td>
+<td>关闭 Kinesis 设备连接并释放句柄，对应 ISC_StopPolling() + ISC_Close()。关闭后句柄不可再用，句柄析构函数会自动兜底</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_EnableChannel.html">KinesisEnableChannel</a></code></td>
+<td>  </td>
+<td>使能或下使能电机通道，对应 ISC_EnableChannel() / ISC_DisableChannel()。Enable=1 使能，Enable=0 下使能。使能状态可通过 Kinesis_GetStatusBits 的 0x80000000 位确认</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_EnumerateDevices.html">KinesisEnumerateDevices</a></code></td>
+<td>  </td>
+<td>扫描并枚举当前通过 USB 连接的 Thorlabs Kinesis 设备，对应 TLI_BuildDeviceList() + TLI_GetDeviceListExt()（或 TLI_GetDeviceListByTypeExt()）。TypeFilter 为设备类型 ID（0=不过滤返回全部；45=集成步进直线台如 LTS/MLJ；27=KCube 直流伺服），输出为设备序列号字符串 tuple（如 '27000001'），可直接传给 Kinesis_Open</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_GetDeviceInfo.html">KinesisGetDeviceInfo</a></code></td>
+<td>  </td>
+<td>免打开设备查询指定序列号设备的信息，对应 TLI_GetDeviceInfo()。返回设备描述（如 'KCube DC Servo'）、类型 ID 和电机类型（0=非电机，1=直流电机，2=步进电机，3=无刷电机）</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_GetHardwareInfo.html">KinesisGetHardwareInfo</a></code></td>
+<td>  </td>
+<td>查询设备硬件信息，对应 ISC_GetHardwareInfoBlock()。返回型号字符串（如 'KDC101'）、类型 ID 和固件版本号</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_GetNextMessage.html">KinesisGetNextMessage</a></code></td>
+<td>  </td>
+<td>非阻塞读取一条设备消息，对应 ISC_GetNextMessage()。队列有消息时 HasMessage=1 并返回 MessageType/MessageId/MessageData（官方示例：回零完成 type=2,id=0；运动完成 type=2,id=1）；队列空时 HasMessage=0。配合 wait 在 HDevelop 中轮询可避免算子永久阻塞</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_GetPosition.html">KinesisGetPosition</a></code></td>
+<td>  </td>
+<td>查询当前位置，对应 ISC_GetPosition()。返回设备脉冲单位位置（需已启动轮询）</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_GetStatusBits.html">KinesisGetStatusBits</a></code></td>
+<td>  </td>
+<td>查询最新状态字，对应 ISC_GetStatusBits()。常用位：0x00000001/0x02=CW/CCW 限位，0x00000010/0x20=CW/CCW 运动中，0x00000200=回零中，0x00000400=已回零，0x80000000=通道已使能</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_GetVelParams.html">KinesisGetVelParams</a></code></td>
+<td>  </td>
+<td>查询当前加速度和最大速度，对应 ISC_GetVelParams()。返回设备脉冲单位值</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_Home.html">KinesisHome</a></code></td>
+<td>  </td>
+<td>执行回零运动，对应 ISC_Home()（内部先调用 ISC_ClearMessageQueue）。运动为异步执行，完成后状态位置 0x00000400（Homed）位，可通过 Kinesis_GetStatusBits 或 Kinesis_GetNextMessage 等待完成</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_MoveRelative.html">KinesisMoveRelative</a></code></td>
+<td>  </td>
+<td>相对位置运动，对应 ISC_MoveRelative(Displacement)。Displacement 为相对位移（设备脉冲单位，整数，正/负表示方向），异步执行</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_MoveToPosition.html">KinesisMoveToPosition</a></code></td>
+<td>  </td>
+<td>绝对位置运动，对应 ISC_MoveToPosition(Position)。Position 为目标位置（设备脉冲单位，整数），异步执行，到位后状态位 0x10/0x20 清零且消息队列为 type=2,id=1</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_Open.html">KinesisOpen</a></code></td>
+<td>  </td>
+<td>按序列号打开 Thorlabs Kinesis 设备，对应 TLI_BuildDeviceList + ISC_Open(SerialNo) + ISC_LoadSettings(SerialNo)。SerialNo 为设备序列号字符串（如 '27000001'），返回 0 表示成功并输出 KinesisHandle 句柄，供其余 Kinesis_* 算子使用</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_SetSimulations.html">KinesisSetSimulations</a></code></td>
+<td>  </td>
+<td>开关 Kinesis 模拟器（免硬件调试），对应 TLI_InitializeSimulations() / TLI_UninitializeSimulations()。Enable=1 开启模拟器（无需连接真实设备即可用模拟器序列号如 27000001 测试），Enable=0 关闭。需要在枚举和打开设备之前调用</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_SetVelParams.html">KinesisSetVelParams</a></code></td>
+<td>  </td>
+<td>设置运动加速度和最大速度，对应 ISC_SetVelParams(Acceleration, MaxVelocity)。参数为设备脉冲单位（脉冲/s^2、脉冲/s），具体换算见 Kinesis 软件中该平台的单位设置</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_StartPolling.html">KinesisStartPolling</a></code></td>
+<td>  </td>
+<td>启动设备内部状态轮询，对应 ISC_StartPolling(IntervalMs)。打开设备后必须启动轮询，否则位置/状态位和消息队列不会更新。IntervalMs 常用 200（毫秒）</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_Stop.html">KinesisStop</a></code></td>
+<td>  </td>
+<td>停止电机运动，Mode=0 对应 ISC_StopProfiled()（按减速度平滑停止），Mode=1 对应 ISC_StopImmediate()（立即急停）</td>
+</tr>
+        <tr>
+<td><code><a href="Kinesis_StopPolling.html">KinesisStopPolling</a></code></td>
+<td>  </td>
+<td>停止设备内部状态轮询，对应 ISC_StopPolling()。Kinesis_Close 会自动调用，通常无需手动调用</td>
+</tr>
+        <tr>
 <td><code><a href="Pi_Close.html">PiClose</a></code></td>
 <td>  </td>
 <td>断开 PI GCS2 控制器连接并释放句柄，对应 PI_CloseConnection。句柄析构函数会自动关连接，本算子用于显式提前释放；关闭后句柄不可再用</td>

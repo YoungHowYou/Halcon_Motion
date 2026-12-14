@@ -1,4 +1,4 @@
-# CMakeLists.txt for HALCON extension package 'Halcon_Motion'
+﻿# CMakeLists.txt for HALCON extension package 'Halcon_Motion'
 # 电机/运动控制器扩展包：ACS SPiiPlus（Ethernet TCP）+ PI GCS2（USB/RS232/TCP）
 # 构建方式参考同目录 Halcon_Hik（HALCON_AddExtensionPackage）
 
@@ -52,10 +52,12 @@ HALCON_AddExtensionPackage(Halcon_Motion
   DEF_FILES
     def/Halcon_ACS.def
     def/Halcon_PI.def
+    def/Halcon_Kinesis.def
   SOURCES
     source/Halcon_Motion.c
     source/Halcon_ACS.cpp
     source/Halcon_PI.cpp
+    source/Halcon_Kinesis.cpp
   CHAPTERS
     userextensions
   CLASSES
@@ -114,6 +116,26 @@ HALCON_AddExtensionPackage(Halcon_Motion
     Pi_QVel
     Pi_IsMoving
     Pi_QPos
+    Kinesis_SetSimulations
+    Kinesis_EnumerateDevices
+    Kinesis_GetDeviceInfo
+    Kinesis_Open
+    Kinesis_Close
+    Kinesis_CheckConnection
+    Kinesis_GetHardwareInfo
+    Kinesis_StartPolling
+    Kinesis_StopPolling
+    Kinesis_EnableChannel
+    Kinesis_Home
+    Kinesis_SetVelParams
+    Kinesis_GetVelParams
+    Kinesis_MoveToPosition
+    Kinesis_MoveRelative
+    Kinesis_Stop
+    Kinesis_GetPosition
+    Kinesis_GetStatusBits
+    Kinesis_GetNextMessage
+    Kinesis_ClearMessageQueue
 )
 
 ## 三方库：MotionLib（ACS SPiiPlus + PI GCS2，仅 Windows x64）
@@ -128,6 +150,8 @@ if(WIN32)
     set(ACS_LIB ${ACS_INC_DIR}/ACSCL_x64.LIB)
     set(PI_INC_DIR ${MOTION_3RD_DIR}/PI_GCS2)
     set(PI_LIB ${PI_INC_DIR}/PI_GCS2_DLL_x64.lib)
+    set(THORLABS_INC_DIR ${MOTION_3RD_DIR}/Thorlabs/Kinesis)
+    set(THORLABS_LIB ${THORLABS_INC_DIR}/Thorlabs.MotionControl.IntegratedStepperMotors.lib)
     if(NOT EXISTS "${ACS_LIB}")
         message(FATAL_ERROR "ACS SPiiPlus SDK not found at ${ACS_LIB}")
     endif()
@@ -154,18 +178,21 @@ target_include_directories(${ProjectName}
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<BUILD_INTERFACE:${ACS_INC_DIR}>
         $<BUILD_INTERFACE:${PI_INC_DIR}>
+        $<BUILD_INTERFACE:${THORLABS_INC_DIR}>
 )
 target_link_libraries(${ProjectName}
     ${HALCON_CPP_LIB}
     ${ACS_LIB}
     ${PI_LIB}
+    ${THORLABS_LIB}
 )
 if(MSVC)
-    # vendor DLL 走 delay-load：包 DLL 加载时不立刻解析 ACS/PI/Wibu，
+    # vendor DLL 走 delay-load：包 DLL 加载时不立刻解析 ACS/PI/Wibu/Thorlabs，
     # 首次调用对应算子时才加载（hrun 下静态导入会触发 8600 加载失败）
     target_link_options(${ProjectName} PRIVATE
         /DELAYLOAD:ACSCL_x64.dll
         /DELAYLOAD:PI_GCS2_DLL_x64.dll
+        /DELAYLOAD:Thorlabs.MotionControl.IntegratedStepperMotors.dll
     )
     target_link_libraries(${ProjectName} delayimp.lib)
 endif()
@@ -181,6 +208,8 @@ if(WIN32)
             "${ACS_INC_DIR}/ACSCL_x64.dll"
             "${ACS_INC_DIR}/WibuCm64.dll"
             "${PI_INC_DIR}/PI_GCS2_DLL_x64.dll"
+            "${THORLABS_INC_DIR}/Thorlabs.MotionControl.IntegratedStepperMotors.dll"
+            "${THORLABS_INC_DIR}/Thorlabs.MotionControl.DeviceManager.dll"
             "${CMAKE_SOURCE_DIR}/bin"
     )
 endif()

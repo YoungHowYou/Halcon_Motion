@@ -2,6 +2,7 @@
 // DEF 物理名 CHAcs_*/CHPi_* → supply 实现 HAcs_*/HPi_*（三层命名一一对应）
 #include "Halcon_ACS.h"
 #include "Halcon_PI.h"
+#include "Halcon_Kinesis.h"
 
 Herror CHAcs_GetLibraryVersion(Hproc_handle proc_handle)
 {
@@ -266,4 +267,104 @@ Herror CHPi_IsMoving(Hproc_handle proc_handle)
 Herror CHPi_QPos(Hproc_handle proc_handle)
 {
     return HPi_QPos(proc_handle);
+}
+
+Herror CHKinesis_SetSimulations(Hproc_handle proc_handle)
+{
+    return HKinesis_SetSimulations(proc_handle);
+}
+
+Herror CHKinesis_EnumerateDevices(Hproc_handle proc_handle)
+{
+    return HKinesis_EnumerateDevices(proc_handle);
+}
+
+Herror CHKinesis_GetDeviceInfo(Hproc_handle proc_handle)
+{
+    return HKinesis_GetDeviceInfo(proc_handle);
+}
+
+Herror CHKinesis_Open(Hproc_handle proc_handle)
+{
+    return HKinesis_Open(proc_handle);
+}
+
+Herror CHKinesis_Close(Hproc_handle proc_handle)
+{
+    return HKinesis_Close(proc_handle);
+}
+
+Herror CHKinesis_CheckConnection(Hproc_handle proc_handle)
+{
+    return HKinesis_CheckConnection(proc_handle);
+}
+
+Herror CHKinesis_GetHardwareInfo(Hproc_handle proc_handle)
+{
+    return HKinesis_GetHardwareInfo(proc_handle);
+}
+
+Herror CHKinesis_StartPolling(Hproc_handle proc_handle)
+{
+    return HKinesis_StartPolling(proc_handle);
+}
+
+Herror CHKinesis_StopPolling(Hproc_handle proc_handle)
+{
+    return HKinesis_StopPolling(proc_handle);
+}
+
+Herror CHKinesis_EnableChannel(Hproc_handle proc_handle)
+{
+    return HKinesis_EnableChannel(proc_handle);
+}
+
+Herror CHKinesis_Home(Hproc_handle proc_handle)
+{
+    return HKinesis_Home(proc_handle);
+}
+
+Herror CHKinesis_SetVelParams(Hproc_handle proc_handle)
+{
+    return HKinesis_SetVelParams(proc_handle);
+}
+
+Herror CHKinesis_GetVelParams(Hproc_handle proc_handle)
+{
+    return HKinesis_GetVelParams(proc_handle);
+}
+
+Herror CHKinesis_MoveToPosition(Hproc_handle proc_handle)
+{
+    return HKinesis_MoveToPosition(proc_handle);
+}
+
+Herror CHKinesis_MoveRelative(Hproc_handle proc_handle)
+{
+    return HKinesis_MoveRelative(proc_handle);
+}
+
+Herror CHKinesis_Stop(Hproc_handle proc_handle)
+{
+    return HKinesis_Stop(proc_handle);
+}
+
+Herror CHKinesis_GetPosition(Hproc_handle proc_handle)
+{
+    return HKinesis_GetPosition(proc_handle);
+}
+
+Herror CHKinesis_GetStatusBits(Hproc_handle proc_handle)
+{
+    return HKinesis_GetStatusBits(proc_handle);
+}
+
+Herror CHKinesis_GetNextMessage(Hproc_handle proc_handle)
+{
+    return HKinesis_GetNextMessage(proc_handle);
+}
+
+Herror CHKinesis_ClearMessageQueue(Hproc_handle proc_handle)
+{
+    return HKinesis_ClearMessageQueue(proc_handle);
 }
