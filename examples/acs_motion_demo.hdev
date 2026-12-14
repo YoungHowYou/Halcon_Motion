@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hdevelop file_version="1.2" halcon_version="24.11.3">
+<procedure name="main">
+<body>
+<l>Acs_Open ('10.0.0.100', 701, AcsHandle)</l>
+<l>Acs_RunBuffer (AcsHandle, 2, '')</l>
+<l>Acs_WaitProgramEnd (AcsHandle, 2, -1)</l>
+<l>Acs_EnableM (AcsHandle, [0,1])</l>
+<l>Acs_WaitMotorEnabled (AcsHandle, 0, 1, -1)</l>
+<l>Acs_SetVelocity (AcsHandle, 0, 50.0)</l>
+<l>Acs_ToPointM (AcsHandle, 0, [0,1], [100.0, 50.0])</l>
+<l>Acs_WaitMotionEnd (AcsHandle, 0, -1)</l>
+<l>Acs_GetFPosition (AcsHandle, 0, FPosX)</l>
+<l>Acs_ReadReal (AcsHandle, 0, 'FPOS(0)', -1, -1, -1, -1, FPosTuple)</l>
+<l>Acs_Transaction (AcsHandle, '?FPOS(0)', Reply)</l>
+<l>Acs_DisableAll (AcsHandle)</l>
+<l>Acs_Close (AcsHandle)</l>
+</body>
+<docu id="main">
+<parameters/>
+</docu>
+</procedure>
+</hdevelop>

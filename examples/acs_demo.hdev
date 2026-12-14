@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hdevelop file_version="1.2" halcon_version="24.11.3">
+<procedure name="main">
+<body>
+<l>Acs_GetLibraryVersion (Version)</l>
+<l>if (Version &lt; 0)</l>
+<l>throw ('Acs_GetLibraryVersion returned negative version')</l>
+<l>endif</l>
+</body>
+<docu id="main">
+<parameters/>
+</docu>
+</procedure>
+</hdevelop>

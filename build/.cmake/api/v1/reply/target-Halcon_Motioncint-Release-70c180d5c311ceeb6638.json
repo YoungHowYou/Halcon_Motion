@@ -1,0 +1,340 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/bin/Halcon_Motionc.dll"
+		},
+		{
+			"path" : "C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/bin/Halcon_Motionc.lib"
+		},
+		{
+			"path" : "C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/bin/Halcon_Motionc.pdb"
+		}
+	],
+	"backtrace" : 2,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"HALCON_AddExtensionPackage",
+			"install",
+			"target_link_libraries",
+			"target_include_directories"
+		],
+		"files" : 
+		[
+			"C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/examples/cmake/UseHALCON.cmake",
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 51,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 424,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 473,
+				"parent" : 1
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 436,
+				"parent" : 1
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 158,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 170,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 403,
+				"parent" : 1
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 425,
+				"parent" : 1
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 12
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "Halcon_Motion::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "HALCON::CInt::@6890427a1f51a3e7e1df"
+		}
+	],
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "/DWIN32 /D_WINDOWS /O2 /Ob2 /DNDEBUG -MD"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"define" : "Halcon_Motioncint_EXPORTS"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 8,
+					"path" : "C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include/halconcpp"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/include"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/3rd/Motion/ACS_SPiiPlus"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/3rd/Motion/PI_GCS2"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "C:/Program Files/MVTec/HALCON-24.11-Progress-Steady/include/halconc"
+				}
+			],
+			"language" : "C",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "Halcon_Motion::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "ZERO_CHECK::@6890427a1f51a3e7e1df"
+		}
+	],
+	"id" : "Halcon_Motioncint::@6890427a1f51a3e7e1df",
+	"install" : 
+	{
+		"destinations" : 
+		[
+			{
+				"backtrace" : 3,
+				"path" : "Halcon_Motion/lib/x64-win64"
+			},
+			{
+				"backtrace" : 3,
+				"path" : "Halcon_Motion/bin/x64-win64"
+			}
+		],
+		"prefix" : 
+		{
+			"path" : "C:/Program Files/Halcon_Motion"
+		}
+	},
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "Halcon_Motion::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "HALCON::CInt::@6890427a1f51a3e7e1df"
+		}
+	],
+	"interfaceIncludes" : 
+	[
+		{
+			"path" : "C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "Halcon_Motion::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "HALCON::CInt::@6890427a1f51a3e7e1df"
+		}
+	],
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "/machine:x64 /INCREMENTAL:NO",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 4,
+				"fragment" : "C:\\Users\\haoyu.yang\\Desktop\\source\\Halcon_Extension\\Halcon_Motion\\bin\\Halcon_Motion.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 4,
+				"fragment" : "\"C:\\Program Files\\MVTec\\HALCON-24.11-Progress-Steady\\lib\\x64-win64\\halconc.lib\"",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "\"C:\\Program Files\\MVTec\\HALCON-24.11-Progress-Steady\\lib\\x64-win64\\halconcpp.lib\"",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "C:\\Users\\haoyu.yang\\Desktop\\source\\Halcon_Extension\\Halcon_Motion\\3rd\\Motion\\ACS_SPiiPlus\\ACSCL_x64.LIB",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "C:\\Users\\haoyu.yang\\Desktop\\source\\Halcon_Extension\\Halcon_Motion\\3rd\\Motion\\PI_GCS2\\PI_GCS2_DLL_x64.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 6,
+				"fragment" : "delayimp.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 7,
+				"fragment" : "\"C:\\Program Files\\MVTec\\HALCON-24.11-Progress-Steady\\lib\\x64-win64\\halcon.lib\"",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib",
+				"role" : "libraries"
+			}
+		],
+		"language" : "C"
+	},
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "Halcon_Motion::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "HALCON::CInt::@6890427a1f51a3e7e1df"
+		}
+	],
+	"name" : "Halcon_Motioncint",
+	"nameOnDisk" : "Halcon_Motionc.dll",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		},
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				1
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				2
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 2,
+			"backtraces" : 
+			[
+				2
+			],
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/HCHalcon_Motion.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"backtraces" : 
+			[
+				2
+			],
+			"isGenerated" : true,
+			"path" : "build/HCHalcon_Motion.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"backtraces" : 
+			[
+				0
+			],
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/630afdbe1627c7fb7ab01b9226557fe3/HCHalcon_Motion.c.rule",
+			"sourceGroupIndex" : 2
+		}
+	],
+	"type" : "SHARED_LIBRARY"
+}

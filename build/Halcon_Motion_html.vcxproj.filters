@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\CMakeFiles\cbbc04e79c7e9f98d79c8288a3ef850c\reference.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\CMakeFiles\db84f25a4e562d42e094d759972111bf\Halcon_Motion_html.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\CMakeFiles\Halcon_Motion_html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{9E387980-29F1-35C8-BAB5-8D49F4B6F013}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

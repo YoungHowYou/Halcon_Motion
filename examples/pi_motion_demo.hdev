@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hdevelop file_version="1.2" halcon_version="24.11.3">
+<procedure name="main">
+<body>
+<l>Pi_EnumerateUsb ('', Descriptions)</l>
+<l>if (|Descriptions| &gt; 0)</l>
+<l>Pi_OpenUsb (Descriptions[0], PiHandle)</l>
+<l>Pi_Svo (PiHandle, '1', [1])</l>
+<l>Pi_Frf (PiHandle, '1')</l>
+<l>while (1)</l>
+<l>Pi_QFrf (PiHandle, '1', Referenced)</l>
+<l>if (Referenced[0] == 1)</l>
+<l>break</l>
+<l>endif</l>
+<l>endwhile</l>
+<l>Pi_Vel (PiHandle, '1', [10.0])</l>
+<l>Pi_Mov (PiHandle, '1', [25.0])</l>
+<l>while (1)</l>
+<l>Pi_IsMoving (PiHandle, '1', IsMoving)</l>
+<l>if (IsMoving[0] == 0)</l>
+<l>break</l>
+<l>endif</l>
+<l>endwhile</l>
+<l>Pi_QPos (PiHandle, '1', Pos)</l>
+<l>Pi_Svo (PiHandle, '1', [0])</l>
+<l>Pi_Close (PiHandle)</l>
+<l>endif</l>
+</body>
+<docu id="main">
+<parameters/>
+</docu>
+</procedure>
+</hdevelop>

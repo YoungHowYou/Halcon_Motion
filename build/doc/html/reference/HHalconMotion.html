@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Class HHalconMotion [HALCON Operator Reference / Version 24.11.1.0]</title>
+<style type="text/css">
+
+      body {
+
+    color: #000000;
+
+    background-color: #ffffff;
+
+    margin: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+
+
+.body_main {
+
+    margin-left: 35px;
+
+    margin-right: 35px;
+
+}
+
+
+
+@media screen and (min-width:992px) {
+
+
+
+    .body_main {
+
+        margin-left: 10%;
+
+        margin-right: 10%;
+
+    }
+
+
+
+    table.toctable {
+
+        width: 80%
+
+    }
+
+}
+
+
+
+@media screen and (min-width:1400px) {
+
+
+
+    .body_main {
+
+        margin-left: 15%;
+
+        margin-right: 15%;
+
+    }
+
+
+
+    table.toctable {
+
+        width: 70%
+
+    }
+
+}
+
+
+
+body>div ul ul {
+
+    margin-left: inherit;
+
+}
+
+
+
+a:link {
+
+    color: #0044cc;
+
+}
+
+
+
+a:link,
+
+a:visited {
+
+    text-decoration: none;
+
+}
+
+
+
+a:link:hover,
+
+a:visited:hover {
+
+    text-decoration: underline;
+
+}
+
+
+
+th {
+
+    text-align: left;
+
+}
+
+
+
+h1,
+
+h2,
+
+h3,
+
+h4,
+
+h5,
+
+h6 {
+
+    text-rendering: optimizeLegibility;
+
+    color: #666666;
+
+}
+
+
+
+code {
+
+    font-family: monospace,monospace;
+
+}
+
+
+
+h1 a.halconoperator {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: #666666;
+
+}
+
+
+
+h2 a.halconoperator {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: #666666;
+
+}
+
+
+
+hr {
+
+    border: 0;
+
+    border-top: solid 1px #f28d26;
+
+}
+
+
+
+.pre {
+
+    display: block;
+
+    padding-bottom: 1ex;
+
+    font-family: monospace;
+
+    white-space: pre;
+
+}
+
+
+
+pre {
+
+    font-family: monospace, monospace;
+
+    padding: 1ex;
+
+    white-space: pre-wrap;
+
+}
+
+
+
+.toc {
+
+    font-size: 80%;
+
+    border-top: 1px dashed #f28d26;
+
+    border-bottom: 1px dashed #f28d26;
+
+    padding-top: 5px;
+
+    padding-bottom: 5px;
+
+}
+
+
+
+.inv {
+
+    margin: 0;
+
+    border: 0;
+
+    padding: 0;
+
+}
+
+
+
+.banner {
+
+    color: #666666;
+
+    padding-left: 1em;
+
+}
+
+
+
+.logo {
+
+    background-color: white;
+
+}
+
+
+
+.keyboard {
+
+    font-size: 80%;
+
+    padding-left: 3px;
+
+    padding-right: 3px;
+
+    border-radius: 5px;
+
+    border-width: 1px;
+
+    border-style: solid;
+
+    border-color: #f28d26;
+
+    background-color: #f3f3f3;
+
+}
+
+
+
+.warning {
+
+    margin-top: 2ex;
+
+    margin-bottom: 1ex;
+
+    padding: 10px;
+
+    text-align: center;
+
+    border: 1px solid;
+
+    color: #bb0000;
+
+    background-color: #fff7f7
+
+}
+
+
+
+.imprint {
+
+    margin-top: 1ex;
+
+    font-size: 80%;
+
+    color: #666666;
+
+}
+
+
+
+.imprinthead {
+
+    font-weight: bolder;
+
+    color: #666666;
+
+}
+
+
+
+.indexlink {
+
+    text-align: right;
+
+    padding-bottom: 5px;
+
+}
+
+
+
+.postscript {
+
+    margin-top: 2ex;
+
+    font-size: 80%;
+
+    color: #666666
+
+}
+
+
+
+.evenrow {
+
+    background-color: #e7e7ef;
+
+    vertical-align: top;
+
+}
+
+
+
+.oddrow {
+
+    background-color: #f7f7ff;
+
+    vertical-align: top;
+
+}
+
+
+
+.headrow {
+
+    background-color: #97979f;
+
+    color: #ffffff;
+
+    vertical-align: top;
+
+}
+
+
+
+.logorow {
+
+    vertical-align: top;
+
+}
+
+
+
+.error {
+
+    color: red;
+
+}
+
+
+
+.var {
+
+    font-style: italic
+
+}
+
+
+
+.halconoperator {
+
+    font-family: monospace, monospace;
+
+}
+
+
+
+span.operator {
+
+    font-family: monospace, monospace;
+
+}
+
+
+
+span.procedure {
+
+    font-family: monospace, monospace;
+
+}
+
+
+
+span.operation {
+
+    font-family: monospace, monospace;
+
+}
+
+
+
+span.feature {
+
+    font-family: Arial, Helvetica, Homerton, sans-serif;
+
+}
+
+
+
+ul {
+
+    padding-left: 1.2em;
+
+}
+
+
+
+li.dot {
+
+    list-style-type: square;
+
+    color: #f28d26;
+
+}
+
+
+
+.breadcrumb {
+
+    font-size: 80%;
+
+    color: white;
+
+    background-color: #062d64;
+
+    margin-bottom: 20px;
+
+    padding-left: 35px;
+
+    padding-right: 35px;
+
+    padding-bottom: 15px;
+
+}
+
+
+
+.webbar {
+
+    font-size: 80%;
+
+    background-color: #dddddd;
+
+    margin-top: 0px;
+
+    margin-left: -35px;
+
+    margin-right: -35px;
+
+    margin-bottom: 0px;
+
+    padding-top: 5px;
+
+    padding-left: 35px;
+
+    padding-right: 35px;
+
+    padding-bottom: 5px;
+
+}
+
+
+
+.footer {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+
+    border-top: 1px dashed #f28d26;
+
+    font-size: 80%;
+
+    color: #666666;
+
+    padding-bottom: 8px;
+
+}
+
+
+
+.footer .socialmedia a {
+
+    padding-left: 7px;
+
+}
+
+
+
+.socialmedia {
+
+    padding-top: 10px;
+
+}
+
+
+
+.copyright {
+
+    margin-top: 19px;
+
+}
+
+
+
+.breadcrumb a {
+
+    color: #ffffff;
+
+    border-bottom: 1px solid white;
+
+}
+
+
+
+.breadcrumb a:link:hover,
+
+.breadcrumb a:visited:hover {
+
+    text-decoration: none;
+
+    border-bottom: none;
+
+}
+
+
+
+.heading {
+
+    margin-top: 1ex;
+
+    font-size: 110%;
+
+    font-weight: bold;
+
+    color: #666666;
+
+}
+
+
+
+.text {
+
+    color: black;
+
+}
+
+
+
+.example {
+
+    font-size: 80%;
+
+    background-color: #f3f3f3;
+
+    border: 1px dashed #666666;
+
+    padding: 10px;
+
+}
+
+
+
+.verbatimblock {
+
+    font-family: monospace, monospace;
+
+    display: block;
+
+    margin-top: 1ex;
+
+    margin-bottom: 1ex;
+
+}
+
+
+
+.displaymath {
+
+    display: block;
+
+    text-align: center;
+
+    margin-top: 1ex;
+
+    margin-bottom: 1ex;
+
+}
+
+
+
+.title {
+
+    float: left;
+
+    padding-top: 3px;
+
+    padding-bottom: 3px;
+
+}
+
+
+
+.signnote {
+
+    font-family: Arial, Helvetica, Homerton, sans-serif;
+
+    font-size: 80%;
+
+    color: #666666;
+
+    font-weight: lighter;
+
+    font-style: italic
+
+}
+
+
+
+.par {
+
+    margin-bottom: 1.5em;
+
+}
+
+
+
+.parhead {
+
+    text-align: right;
+
+}
+
+
+
+.parname {
+
+    float: left;
+
+}
+
+
+
+.pardesc {
+
+    font-size: 85%;
+
+    margin-top: 0.5em;
+
+    margin-bottom: 0.5em;
+
+    margin-left: 2em;
+
+}
+
+
+
+.parcat {
+
+    color: #666;
+
+    font-weight: bold;
+
+}
+
+
+
+*[data-if=cpp],
+
+*[data-if=c],
+
+*[data-if=dotnet],
+
+*[data-if=com],
+
+*[data-if=python] {
+
+    display: none;
+
+}
+
+
+
+.tabbar {
+
+    text-align: right;
+
+    border-bottom: 1px solid #f28d26;
+
+    margin-bottom: 0.5em;
+
+}
+
+
+
+ul.tabs {
+
+    padding-top: 3px;
+
+    padding-bottom: 3px;
+
+    margin-top: 10px;
+
+    margin-bottom: 0;
+
+    font-size: 80%
+
+}
+
+
+
+ul.tabs li {
+
+    padding-top: 3px;
+
+    padding-bottom: 3px;
+
+    display: inline;
+
+    overflow: hidden;
+
+    list-style-type: none;
+
+    margin: 0;
+
+    margin-left: 8px;
+
+    border-top: 1px solid #666;
+
+    border-left: 1px solid #666;
+
+    border-right: 1px solid #666;
+
+}
+
+
+
+ul.tabs li.active {
+
+    border-left: 1px solid #f28d26;
+
+    border-right: 1px solid #f28d26;
+
+    border-top: 1px solid #f28d26;
+
+    border-bottom: 1px solid #fff;
+
+}
+
+
+
+ul.tabs li.inactive {
+
+    background-color: #eee;
+
+}
+
+
+
+ul.tabs li a {
+
+    padding-left: 5px;
+
+    padding-right: 5px;
+
+    color: #666;
+
+}
+
+
+
+ul.tabs li a:link:hover {
+
+    text-decoration: none;
+
+}
+
+
+
+ul.tabs li.inactive a {
+
+    color: #666;
+
+}
+
+
+
+ul.tabs li.active a {
+
+    color: black;
+
+}
+
+
+
+dl.generic dd {
+
+    margin-bottom: 1em;
+
+}
+
+
+
+.pari {
+
+    color: olive;
+
+}
+
+
+
+.paro {
+
+    color: maroon;
+
+}
+
+
+
+.comment {
+
+    font-size: 80%;
+
+    color: green;
+
+    white-space: nowrap;
+
+}
+
+
+
+table.grid {
+
+    border-collapse: collapse;
+
+}
+
+
+
+table.grid td {
+
+    padding: 5px;
+
+    border: 1px solid;
+
+}
+
+
+
+table.layout {
+
+    border: 0px;
+
+}
+
+
+
+table.layout td {
+
+    padding: 5px;
+
+}
+
+
+
+table.table {
+
+    border-collapse: collapse;
+
+}
+
+
+
+table.table td {
+
+    padding: 5px;
+
+    border-left: 0px;
+
+    border-right: 0px;
+
+}
+
+
+
+table.table tr:last-child {
+
+    border-bottom: 1px solid;
+
+}
+
+
+
+table.table th {
+
+    padding: 5px;
+
+    border-top: 1px solid;
+
+    border-bottom: 1px solid;
+
+    border-left: 0px;
+
+    border-right: 0px;
+
+}
+
+
+
+.details_summary {
+
+    cursor: pointer;
+
+}
+
+
+
+table.toctable {
+
+    width: 100%;
+
+}
+
+
+
+table.toctable col:first-child {
+
+    width: 20%;
+
+}
+
+
+
+table.toctable col:nth-last-child(2) {
+
+    width: 8%;
+
+}
+
+
+
+table.altcolored tr:nth-child(even) {
+
+    background-color: #f3f3f3;
+
+}
+
+
+
+    </style>
+<!--OP_REF_STYLE_END-->
+<script>
+
+    <!--
+
+var active_lang='hdevelop';function switchVisibility(obj,active_lang,new_lang)
+
+{var display_style='inline';
+
+for(var i=0;i<obj.length;i++)
+
+{if(obj.item(i).getAttribute('data-if')==new_lang)
+
+{obj.item(i).style.display=display_style;}
+
+if(obj.item(i).getAttribute('data-if')==active_lang)
+
+{obj.item(i).style.display='none';}}
+
+return;}
+
+function toggleLanguage(new_lang,initial)
+
+{if(active_lang!=new_lang)
+
+{var lis=document.getElementsByTagName('li');for(var i=0;i<lis.length;i++)
+
+{if(lis.item(i).id=='syn-'+new_lang)
+
+{lis.item(i).className='active';}
+
+else
+
+{lis.item(i).className='inactive';}}
+
+var divs=document.getElementsByTagName('div');var spans=document.getElementsByTagName('span');switchVisibility(divs,active_lang,new_lang);switchVisibility(spans,active_lang,new_lang);if(!initial)
+
+{setCookie("halcon_reference_language",new_lang,null,null);}
+
+active_lang=new_lang;}
+
+return;}
+
+function setCookie(name,value,domain,exp_offset,path,secure)
+
+{localStorage.setItem(name,value);}
+
+function getCookie(name)
+
+{return localStorage.getItem(name);}
+
+function initialize()
+
+{var qs=location.href.split('?')[1];var qs_lang_raw=location.href.split('interface=')[1];var qs_lang;if(qs_lang_raw)
+
+{qs_lang=qs_lang_raw.split('#')[0];}
+
+var cookie_lang=getCookie("halcon_reference_language");var new_lang;if((qs_lang=="hdevelop")||(qs_lang=="dotnet")||(qs_lang=="python")||(qs_lang=="cpp")||(qs_lang=="c"))
+
+{new_lang=qs_lang;setCookie("halcon_reference_language",new_lang,null,null);}
+
+else if((cookie_lang=="hdevelop")||(cookie_lang=="dotnet")||(cookie_lang=="python")||(cookie_lang=="cpp")||(cookie_lang=="c"))
+
+{new_lang=cookie_lang;}
+
+else
+
+{new_lang="hdevelop";}
+
+toggleLanguage(new_lang,1);return;}
+
+-->
+
+
+
+  </script>
+</head>
+<body onload="initialize();">
+<div class="breadcrumb">
+<br class="inv"><a href="../../../../documentation.html">HALCON
+
+      24.11.1.0</a> / <a href="index.html">HALCON Operator Reference</a> / <a href="index_classes.html">Classes</a><br class="inv">
+</div>
+<div class="body_main">
+<div class="tabbar"><ul class="tabs">
+<li id="syn-hdevelop" class="active"><a href="javascript:void(0);" onclick="toggleLanguage('hdevelop')" onfocus="blur()">HDevelop</a></li>
+<li id="syn-dotnet" class="inactive"><a href="javascript:void(0);" onclick="toggleLanguage('dotnet')" onfocus="blur()">.NET</a></li>
+<li id="syn-python" class="inactive"><a href="javascript:void(0);" onclick="toggleLanguage('python')" onfocus="blur()">Python</a></li>
+<li id="syn-cpp" class="inactive"><a href="javascript:void(0);" onclick="toggleLanguage('cpp')" onfocus="blur()">C++</a></li>
+<li id="syn-c" class="inactive"><a href="javascript:void(0);" onclick="toggleLanguage('c')" onfocus="blur()">C</a></li>
+</ul></div>
+<div class="indexlink">
+<a href="index_classes.html"><span data-if="dotnet" style="display:none;">Classes</span><span data-if="cpp" style="display:none;">Classes</span></a><span data-if="dotnet" style="display:none;"> | </span><span data-if="cpp" style="display:none;"> | </span><a href="index_by_name.html">Operators</a>
+</div>
+<div data-if="hdevelop" style="display:inline"><p>Use the tabs on the upper right to switch to a different programming language.</p></div>
+<div data-if="c" style="display:none"><p>Use the tabs on the upper right to switch to a different programming language.</p></div>
+<div data-if="dotnet" style="display:none">
+<h1>HHalconMotion (Class)</h1>
+<h2>Name</h2>
+<p><code>HHalconMotion</code> — &lt;no description&gt;</p>
+      <h2>Methods</h2>
+<table>
+        <tr>
+<td><code><a href="Acs_Close.html">AcsClose</a></code></td>
+<td>  </td>
+<td>断开 ACS SPiiPlus 控制器连接并释放句柄，对应 acsc_CloseComm。句柄析构函数会自动关连接，本算子用于显式提前释放；关闭后句柄不可再用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_Command.html">AcsCommand</a></code></td>
+<td>  </td>
+<td>向控制器发送任意 ACSPL+ 命令（事务型，带查询应答时用 Acs_Transaction），对应 acsc_Command(Handle, OutBuf, OutCount, Wait)。用于未被专用算子覆盖的厂商功能，如执行赋值语句。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_Disable.html">AcsDisable</a></code></td>
+<td>  </td>
+<td>下使能单轴（断闭环），对应 acsc_Disable(Handle, Axis, Wait)。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_DisableAll.html">AcsDisableAll</a></code></td>
+<td>  </td>
+<td>控制器全部轴下使能，对应 acsc_DisableAll(Handle, Wait)。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_DisableM.html">AcsDisableM</a></code></td>
+<td>  </td>
+<td>多轴同时下使能，对应 acsc_DisableM(Handle, Axes, Wait)。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_Enable.html">AcsEnable</a></code></td>
+<td>  </td>
+<td>使能单轴（上电/闭环），对应 acsc_Enable(Handle, Axis, Wait)。使能完成可用 Acs_WaitMotorEnabled 等待。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_EnableM.html">AcsEnableM</a></code></td>
+<td>  </td>
+<td>多轴同时使能，对应 acsc_EnableM(Handle, Axes, Wait)。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_FaultClearM.html">AcsFaultClearM</a></code></td>
+<td>  </td>
+<td>清除多轴驱动故障，对应 acsc_FaultClearM(Handle, Axes, Wait)。轴发生驱动故障（如过流/跟随误差）使能被拒绝时，先清故障再重新使能。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_GetAxisState.html">AcsGetAxisState</a></code></td>
+<td>  </td>
+<td>查询单轴轴状态字，对应 acsc_GetAxisState(Handle, Axis, State, Wait)。返回整数位掩码，各位含义见 ACS 文档 Axis State 位定义（如 ACSC_AST_*)，常用位：bit0 运动完成、bit5 轴使能</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_GetErrorString.html">AcsGetErrorString</a></code></td>
+<td>  </td>
+<td>把 ACS 错误码翻译为错误文本，对应 acsc_GetErrorString(Handle, ErrorCode, ErrorStr, Count, Received)。用于查看厂商错误的具体含义</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_GetFPosition.html">AcsGetFPosition</a></code></td>
+<td>  </td>
+<td>查询单轴反馈位置（编码器实际位置），对应 acsc_GetFPosition(Handle, Axis, FPosition, Wait)。返回值为用户单位</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_GetLibraryVersion.html">AcsGetLibraryVersion</a></code></td>
+<td>  </td>
+<td>查询 ACS SPiiPlus 运动控制库（ACSCL_x64.dll）的版本号，对应厂商 API acsc_GetLibraryVersion()，无需连接控制器即可调用，返回值与厂商编码一致（打包的整数版本号）。用于验证扩展包与厂商库的链接是否正常</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_GetMotorState.html">AcsGetMotorState</a></code></td>
+<td>  </td>
+<td>查询单轴电机状态字，对应 acsc_GetMotorState(Handle, Axis, State, Wait)。返回整数位掩码，各位含义见 ACS 文档 Motor State 位定义（如 ACSC_MST_*)</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_GetTimeout.html">AcsGetTimeout</a></code></td>
+<td>  </td>
+<td>查询连接当前超时时间，对应 acsc_GetTimeout(Handle)。返回值为毫秒</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_GetVelocity.html">AcsGetVelocity</a></code></td>
+<td>  </td>
+<td>查询单轴当前运动速度设置，对应 acsc_GetVelocity(Handle, Axis, Velocity, Wait)。返回值为用户单位/秒</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_Halt.html">AcsHalt</a></code></td>
+<td>  </td>
+<td>单轴减速停止，对应 acsc_Halt(Handle, Axis, Wait)。按当前减速度平滑停止该轴。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_HaltM.html">AcsHaltM</a></code></td>
+<td>  </td>
+<td>多轴减速停止，对应 acsc_HaltM(Handle, Axes, Wait)。按当前减速度平滑停止 Axes 中的所有轴。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_Open.html">AcsOpen</a></code></td>
+<td>  </td>
+<td>通过 Ethernet TCP 连接 ACS SPiiPlus 运动控制器，对应 acsc_OpenCommEthernetTCP(IpAddress, Port)，默认端口 701。成功后输出 AcsController 句柄，后续所有 Acs_* 算子均使用该句柄。目标机器需要有效的 ACS 授权（Wibu 加密狗），连接失败返回厂商错误码</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_ReadInteger.html">AcsReadInteger</a></code></td>
+<td>  </td>
+<td>读取控制器整数变量，对应 acsc_ReadInteger(Handle, NBuf, Var, From1, To1, From2, To2, Values, Wait)。参数语义同 Acs_ReadReal</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_ReadReal.html">AcsReadReal</a></code></td>
+<td>  </td>
+<td>读取控制器实数变量，对应 acsc_ReadReal(Handle, NBuf, Var, From1, To1, From2, To2, Values, Wait)。Var 支持数组元素语法（如 'FPOS(0)'、'SRLIMIT(0,1)'）；From1/To1/From2/To2 为数组区间下标，全 -1 表示标量读取（默认值），否则按区间返回 tuple。NBuf 为控制器 Buffer 号（读全局变量传 0）</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_RegisterEmergencyStop.html">AcsRegisterEmergencyStop</a></code></td>
+<td>  </td>
+<td>注册进程级急停处理，对应 acsc_RegisterEmergencyStop()。注册后 ACS 库在控制器急停事件时中断当前阻塞调用并返回急停错误；对进程内所有连接生效，重复注册会报错。不用时调 Acs_UnregisterEmergencyStop 注销</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_RunBuffer.html">AcsRunBuffer</a></code></td>
+<td>  </td>
+<td>启动控制器内预置的 ACSPL+ 程序（Buffer），对应 acsc_RunBuffer(Handle, Buffer, Label, Wait)。常用于运行初始化/回零流程（如 Buffer 2）；Label 为空串表示从 Buffer 开头运行。Wait 固定为同步调用（等命令被接受，不等程序跑完，等完成用 Acs_WaitProgramEnd）</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_SetVelocity.html">AcsSetVelocity</a></code></td>
+<td>  </td>
+<td>设置单轴运动速度，对应 acsc_SetVelocity(Handle, Axis, Velocity, Wait)。Velocity 单位为用户单位/秒（受控制器速度比例因子影响）。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_StopBuffer.html">AcsStopBuffer</a></code></td>
+<td>  </td>
+<td>停止控制器内运行的 ACSPL+ 程序（Buffer），对应 acsc_StopBuffer(Handle, Buffer, Wait)。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_SysInfo.html">AcsSysInfo</a></code></td>
+<td>  </td>
+<td>查询控制器系统信息，对应 acsc_SysInfo(Handle, Key, Value, Wait)。Key 为信息索引（0-17，见 ACS 文档 SysInfo 键表，如轴数/存储容量等），返回实数值</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_ToPoint.html">AcsToPoint</a></code></td>
+<td>  </td>
+<td>单轴点到点运动，对应 acsc_ToPoint(Handle, Flags, Axis, Point, Wait)。Flags 为运动标志位或：0=绝对运动，2=ACSC_AMF_RELATIVE=相对运动，可再或 1=ACSC_AMF_WAIT 等待运动完成，其余标志见 ACSC.h 的 ACSC_AMF_* 定义。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_ToPointM.html">AcsToPointM</a></code></td>
+<td>  </td>
+<td>多轴联动点到点运动（各轴同时到达，非插补），对应 acsc_ToPointM(Handle, Flags, Axes, Point, Wait)。Axes 为轴号 tuple，Point 为各轴目标位置 tuple，两者必须等长。Flags 语义同 Acs_ToPoint。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_Transaction.html">AcsTransaction</a></code></td>
+<td>  </td>
+<td>发送 ACSPL+ 查询命令并接收应答，对应 acsc_Transaction(Handle, OutBuf, OutCount, InBuf, InCount, Received, Wait)。用于查询类命令（如 '?FPOS(0)' 读轴 0 反馈位置、'?MFLAGS(0)' 读电机标志），Reply 为控制器返回文本。Wait 固定为同步调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_UnregisterEmergencyStop.html">AcsUnregisterEmergencyStop</a></code></td>
+<td>  </td>
+<td>注销急停处理，对应 acsc_UnregisterEmergencyStop()。注销后急停事件不再中断阻塞调用</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_WaitMotionEnd.html">AcsWaitMotionEnd</a></code></td>
+<td>  </td>
+<td>等待指定轴运动完成，对应 acsc_WaitMotionEnd(Handle, Axis, Timeout)。Timeout 为超时时间（毫秒），-1 表示无限等待；超时或轴故障返回厂商错误</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_WaitMotorEnabled.html">AcsWaitMotorEnabled</a></code></td>
+<td>  </td>
+<td>等待轴使能状态到达指定值，对应 acsc_WaitMotorEnabled(Handle, Axis, State, Timeout)。State=1 等待使能完成，State=0 等待下使能完成。Timeout 单位毫秒，-1 表示无限等待</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_WaitProgramEnd.html">AcsWaitProgramEnd</a></code></td>
+<td>  </td>
+<td>等待控制器 Buffer 内程序运行结束，对应 acsc_WaitProgramEnd(Handle, Buffer, Timeout)。Timeout 单位毫秒，-1 表示无限等待</td>
+</tr>
+        <tr>
+<td><code><a href="Acs_WriteReal.html">AcsWriteReal</a></code></td>
+<td>  </td>
+<td>写入控制器实数变量，对应 acsc_WriteReal(Handle, NBuf, Var, From1, To1, From2, To2, Values, Wait)。Var/区间语义同 Acs_ReadReal；Values 长度必须与区间元素个数一致（全 -1 时为 1 个标量值），如写软限位 SRLIMIT</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_Close.html">PiClose</a></code></td>
+<td>  </td>
+<td>断开 PI GCS2 控制器连接并释放句柄，对应 PI_CloseConnection。句柄析构函数会自动关连接，本算子用于显式提前释放；关闭后句柄不可再用</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_EnumerateUsb.html">PiEnumerateUsb</a></code></td>
+<td>  </td>
+<td>枚举当前通过 USB 连接的 PI GCS2 控制器，对应 PI_EnumerateUSB。输出为字符串 tuple，每项为一个设备描述串（可原样传给 Pi_OpenUsb），无设备时输出空 tuple。用于设备发现，无需预先建立连接</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_Fnl.html">PiFnl</a></code></td>
+<td>  </td>
+<td>向负限位方向运动（寻限位），对应 PI_FNL(ID, szAxes)。轴移动到负向限位开关后停止，常用于建立参考</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_Fpl.html">PiFpl</a></code></td>
+<td>  </td>
+<td>向正限位方向运动（寻限位），对应 PI_FPL(ID, szAxes)。轴移动到正向限位开关后停止，常用于建立参考</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_Frf.html">PiFrf</a></code></td>
+<td>  </td>
+<td>寻参（找参考开关/编码器参考点），对应 PI_FRF(ID, szAxes)。完成后轴建立位置参考，可用 Pi_QFrf 查询寻参状态</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_Goh.html">PiGoh</a></code></td>
+<td>  </td>
+<td>回零运动（go home），对应 PI_GOH(ID, szAxes)。需控制器已寻参（见 Pi_Frf）且支持 GOH 命令</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_Hlt.html">PiHlt</a></code></td>
+<td>  </td>
+<td>减速停止（halt），对应 PI_HLT(ID, szAxes)。平滑停止指定轴的运动</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_IsConnected.html">PiIsConnected</a></code></td>
+<td>  </td>
+<td>查询 PI 控制器连接是否有效，对应 PI_IsConnected(ID)。返回 1=已连接，0=未连接</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_IsControllerReady.html">PiIsControllerReady</a></code></td>
+<td>  </td>
+<td>查询控制器是否就绪（寻参完成且无运动错误），对应 PI_IsControllerReady(ID, piControllerReady)。返回 1=就绪，0=未就绪</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_IsMoving.html">PiIsMoving</a></code></td>
+<td>  </td>
+<td>查询各轴是否在运动，对应 PI_IsMoving(ID, szAxes, pbValueArray)。返回各轴运动状态（1=运动中，0=已停止），长度与轴数一致。典型用法：发目标后轮询直到全 0</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_Mov.html">PiMov</a></code></td>
+<td>  </td>
+<td>单/多轴绝对运动，对应 PI_MOV(ID, szAxes, pdValueArray)。Axes 为轴名串（如 '1 2'），Positions 为各轴绝对目标位置 tuple，长度与轴数一致</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_Mvr.html">PiMvr</a></code></td>
+<td>  </td>
+<td>单/多轴相对运动，对应 PI_MVR(ID, szAxes, pdValueArray)。参数语义同 Pi_Mov，Positions 为相对位移</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_OpenRs232.html">PiOpenRs232</a></code></td>
+<td>  </td>
+<td>通过 RS232 串口连接 PI GCS2 控制器，对应 PI_ConnectRS232(PortNr, BaudRate)。PortNr 为 COM 口号（如 4 表示 COM4），BaudRate 常用 115200。成功后输出 PiController 句柄，后续所有 Pi_* 算子均使用该句柄</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_OpenTcp.html">PiOpenTcp</a></code></td>
+<td>  </td>
+<td>通过 TCP/IP 连接 PI GCS2 控制器，对应 PI_ConnectTCPIP(Hostname, Port)。厂商默认端口 50000。成功后输出 PiController 句柄</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_OpenUsb.html">PiOpenUsb</a></code></td>
+<td>  </td>
+<td>通过 USB 连接 PI GCS2 控制器，对应 PI_ConnectUSB(Description)，描述串由 Pi_EnumerateUsb 获得。成功后输出 PiController 句柄，后续所有 Pi_* 算子均使用该句柄</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_QFrf.html">PiQFrf</a></code></td>
+<td>  </td>
+<td>查询各轴寻参状态，对应 PI_qFRF(ID, szAxes, pbValueArray)。返回各轴是否已找到参考（1=已寻参，0=未寻参），长度与轴数一致</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_QPos.html">PiQPos</a></code></td>
+<td>  </td>
+<td>查询各轴当前位置，对应 PI_qPOS(ID, szAxes, pdValueArray)。返回各轴实际位置（用户单位），长度与轴数一致</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_QVel.html">PiQVel</a></code></td>
+<td>  </td>
+<td>查询各轴速度设置，对应 PI_qVEL(ID, szAxes, pdValueArray)。返回各轴当前速度（用户单位/秒），长度与轴数一致</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_Svo.html">PiSvo</a></code></td>
+<td>  </td>
+<td>开关伺服（使能/下使能），对应 PI_SVO(ID, szAxes, pbValueArray)。Axes 为轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'），ServoOn 为各轴伺服状态 tuple（0=关，1=开），长度与轴数一致</td>
+</tr>
+        <tr>
+<td><code><a href="Pi_Vel.html">PiVel</a></code></td>
+<td>  </td>
+<td>设置各轴运动速度，对应 PI_VEL(ID, szAxes, pdValueArray)。Velocity 为各轴速度 tuple（用户单位/秒），长度与轴数一致</td>
+</tr>
+      </table>
+    </div>
+<div data-if="cpp" style="display:none"><p>Use the tabs on the upper right to switch to a different programming language.</p></div>
+<div data-if="python" style="display:none"><p>Use the tabs on the upper right to switch to a different programming language.</p></div>
+<!--OP_REF_FOOTER_START-->
+<hr>
+<div class="indexlink">
+<a href="index_classes.html"><span data-if="dotnet" style="display:none;">Classes</span><span data-if="cpp" style="display:none;">Classes</span></a><span data-if="dotnet" style="display:none;"> | </span><span data-if="cpp" style="display:none;"> | </span><a href="index_by_name.html">Operators</a>
+</div>
+<div class="footer">
+<div class="copyright">HALCON Operator Reference 24.11.1.0 </div>
+<div class="socialmedia">Follow us on
+
+        <a title="LinkedIn" href="https://www.linkedin.com/company/mvtec-software-gmbh" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24.7px" height="21px" enable-background="new 0 0 24.7 21" version="1.1" viewBox="0 0 24.7 21" xml:space="preserve">
+
+            <style type="text/css">.st0{fill:#0A66C1;}</style>
+
+            <g>
+
+              <g>
+
+                <rect x="1.7863" y="2.301" width="17.409" height="16.743" fill="#fff"></rect>
+
+                <path class="st0" d="m23.2 18.3c0.7 0 1.3 0.6 1.3 1.3s-0.6 1.3-1.3 1.3-1.3-0.6-1.3-1.3c0.1-0.7 0.6-1.3 1.3-1.3m0-0.2c-0.8 0-1.4 0.6-1.4 1.4s0.6 1.4 1.4 1.4 1.4-0.6 1.4-1.4c0.1-0.7-0.6-1.4-1.4-1.4z"></path>
+
+                <path class="st0" d="m23.5 19.7c0.2 0 0.4-0.2 0.4-0.4 0-0.3-0.2-0.4-0.5-0.4h-0.6v1.5h0.2v-0.7h0.3l0.4 0.6h0.2l-0.4-0.6zm-0.3-0.2h-0.2v-0.5h0.3c0.2 0 0.4 0 0.4 0.2-0.1 0.3-0.3 0.3-0.5 0.3"></path>
+
+                <path class="st0" d="m17.8 17.8h-3.1v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.3-1.9 2.6v4.9h-3.1v-10h3v1.4c0.6-1 1.7-1.7 2.9-1.6 3.1 0 3.7 2.1 3.7 4.7l0.1 5.4zm-13.2-11.3c-1 0-1.8-0.8-1.8-1.8s0.8-1.8 1.8-1.8 1.8 0.8 1.8 1.8-0.8 1.8-1.8 1.8m1.6 11.3h-3.1v-10h3.1v10zm13.1-17.8h-17.8c-0.8 0-1.5 0.7-1.5 1.5v17.8c0 0.8 0.7 1.5 1.5 1.5h17.8c0.8 0 1.5-0.7 1.5-1.5v-17.8c0.1-0.8-0.6-1.5-1.5-1.5" fill="#0a66c1" fill-opacity="1"></path>
+
+              </g>
+
+            </g>
+
+            <g fill-opacity="0">
+
+              <path d="m3.1146 12.806v-4.9834h3.0743v9.9668h-3.0743z"></path>
+
+              <path d="m4.2179 6.4484c-0.626-0.14447-1.1028-0.57558-1.3186-1.1921-0.0639-0.18261-0.069347-0.22686-0.068678-0.55784 6.624e-4 -0.32786 0.0067872-0.37695 0.069593-0.55784 0.037877-0.10909 0.097838-0.24855 0.13325-0.30991 0.48158-0.83456 1.498-1.1512 2.3497-0.73205 0.38776 0.19083 0.63099 0.43426 0.81815 0.81883 0.24765 0.50885 0.24786 1.0586 5.851e-4 1.562-0.22735 0.46283-0.58524 0.77205-1.0791 0.93231-0.20816 0.067553-0.6871 0.086978-0.90495 0.036703z"></path>
+
+              <path d="m8.1228 12.905v-4.9834h2.9752v1.3981l0.14185-0.20735c0.45246-0.66135 1.1062-1.123 1.8893-1.3342 0.22379-0.060362 0.26874-0.063848 0.78634-0.060992 0.92593 0.00511 1.4855 0.11689 2.0476 0.409 0.96939 0.50381 1.5023 1.4781 1.6663 3.0468 0.04646 0.44422 0.05641 0.78261 0.10086 3.4304 0.01969 1.1727 0.04274 2.3693 0.05122 2.6591l0.01543 0.52685h-3.0758l-0.01077-2.8574c-0.01142-3.0302-0.01039-3.0024-0.12981-3.4707-0.13987-0.54839-0.50964-0.91538-1.0345-1.0267-0.23173-0.04915-0.8285-0.03292-1.0473 0.02849-0.72431 0.20333-1.1332 0.7766-1.262 1.7693-0.03417 0.26341-0.03963 0.6735-0.03963 2.9808v2.6754h-3.0743z"></path>
+
+            </g>
+
+          </svg></a><a title="YouTube" href="https://www.youtube.com/mvtecsoftware" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" x="0px" y="0px" width="29.8px" height="21px" viewBox="0 0 29.8 21" style="enable-background:new 0 0 29.8 21;" xml:space="preserve">
+
+            <style type="text/css">.st2{fill:#FF0000;} .st1{fill:#FFFFFF;}</style>
+
+            <g id="XMLID_184_">
+
+              <path id="XMLID_182_" class="st2" d="M29.2,3.3C28.8,2,27.8,1,26.5,0.6C24.2,0,14.9,0,14.9,0S5.6,0,3.3,0.6C2,1,1,2,0.6,3.3 C0,5.6,0,10.5,0,10.5s0,4.9,0.6,7.2C1,19,2,20,3.3,20.4C5.6,21,14.9,21,14.9,21s9.3,0,11.7-0.6c1.3-0.3,2.3-1.4,2.6-2.7 c0.6-2.3,0.6-7.2,0.6-7.2S29.8,5.6,29.2,3.3z"></path>
+
+              <polygon id="XMLID_1355_" class="st1" points="11.9,14.9 19.6,10.5 11.9,6.1  "></polygon>
+
+            </g>
+
+          </svg></a>
+</div>
+</div>
+</div>
+</body>
+</html>

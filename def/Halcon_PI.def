@@ -1,0 +1,894 @@
+Pi_OpenRs232<- CHPi_OpenRs232[::PortNr,BaudRate:PiHandle]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  通过 RS232 串口连接 PI GCS2 控制器，对应 PI_ConnectRS232(PortNr, BaudRate)。PortNr 为 COM 口号（如 4 表示 COM4），BaudRate 常用 115200。成功后输出 PiController 句柄，后续所有 Pi_* 算子均使用该句柄;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PortNr:             input_control;
+  description.english: COM 口号（如 4 表示 COM4）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  BaudRate:           input_control;
+  description.english: 波特率（常用 115200）;
+  default_type:       integer;
+  default_value:      115200;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  PiHandle:           output_control;
+  description.english: PI 控制器句柄（PiController），供其余 Pi_* 算子使用，用 close 算子或自动析构断开连接;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+Pi_OpenTcp<- CHPi_OpenTcp[::Hostname,Port:PiHandle]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  通过 TCP/IP 连接 PI GCS2 控制器，对应 PI_ConnectTCPIP(Hostname, Port)。厂商默认端口 50000。成功后输出 PiController 句柄;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  Hostname:           input_control;
+  description.english: 控制器主机名或 IP 地址（字符串）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Port:               input_control;
+  description.english: TCP 端口号（厂商默认 50000）;
+  default_type:       integer;
+  default_value:      50000;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  PiHandle:           output_control;
+  description.english: PI 控制器句柄（PiController），供其余 Pi_* 算子使用，用 close 算子或自动析构断开连接;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+Pi_IsConnected<- CHPi_IsConnected[::PiHandle:IsConnected]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  查询 PI 控制器连接是否有效，对应 PI_IsConnected(ID)。返回 1=已连接，0=未连接;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  IsConnected:        output_control;
+  description.english: 连接状态（1=已连接，0=未连接）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Pi_Svo<- CHPi_Svo[::PiHandle,Axes,ServoOn:]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  开关伺服（使能/下使能），对应 PI_SVO(ID, szAxes, pbValueArray)。Axes 为轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'），ServoOn 为各轴伺服状态 tuple（0=关，1=开），长度与轴数一致;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  ServoOn:            input_control;
+  description.english: 各轴伺服状态（0=关，1=开），长度与轴数一致;
+  default_type:       integer;
+  multivalue:         true;
+  sem_type:           integer;
+  type_list:          integer;
+
+Pi_Mov<- CHPi_Mov[::PiHandle,Axes,Positions:]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  单/多轴绝对运动，对应 PI_MOV(ID, szAxes, pdValueArray)。Axes 为轴名串（如 '1 2'），Positions 为各轴绝对目标位置 tuple，长度与轴数一致; 
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Positions:          input_control;
+  description.english: 各轴绝对目标位置 tuple，长度与轴数一致;
+  default_type:       real;
+  multivalue:         true;
+  sem_type:           real;
+  type_list:          real,integer;
+
+Pi_Mvr<- CHPi_Mvr[::PiHandle,Axes,Positions:]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  单/多轴相对运动，对应 PI_MVR(ID, szAxes, pdValueArray)。参数语义同 Pi_Mov，Positions 为相对位移;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Positions:          input_control;
+  description.english: 各轴相对位移 tuple，长度与轴数一致;
+  default_type:       real;
+  multivalue:         true;
+  sem_type:           real;
+  type_list:          real,integer;
+
+Pi_Goh<- CHPi_Goh[::PiHandle,Axes:]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  回零运动（go home），对应 PI_GOH(ID, szAxes)。需控制器已寻参（见 Pi_Frf）且支持 GOH 命令;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+Pi_Hlt<- CHPi_Hlt[::PiHandle,Axes:]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  减速停止（halt），对应 PI_HLT(ID, szAxes)。平滑停止指定轴的运动;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+Pi_Fnl<- CHPi_Fnl[::PiHandle,Axes:]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  向负限位方向运动（寻限位），对应 PI_FNL(ID, szAxes)。轴移动到负向限位开关后停止，常用于建立参考;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+Pi_Fpl<- CHPi_Fpl[::PiHandle,Axes:]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  向正限位方向运动（寻限位），对应 PI_FPL(ID, szAxes)。轴移动到正向限位开关后停止，常用于建立参考;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+Pi_Frf<- CHPi_Frf[::PiHandle,Axes:]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  寻参（找参考开关/编码器参考点），对应 PI_FRF(ID, szAxes)。完成后轴建立位置参考，可用 Pi_QFrf 查询寻参状态;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+Pi_QFrf<- CHPi_QFrf[::PiHandle,Axes:Referenced]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  查询各轴寻参状态，对应 PI_qFRF(ID, szAxes, pbValueArray)。返回各轴是否已找到参考（1=已寻参，0=未寻参），长度与轴数一致;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Referenced:         output_control;
+  description.english: 各轴寻参状态（1=已寻参，0=未寻参），长度与轴数一致;
+  default_type:       integer;
+  multivalue:         true;
+  sem_type:           integer;
+  type_list:          integer;
+
+Pi_IsControllerReady<- CHPi_IsControllerReady[::PiHandle:Ready]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  查询控制器是否就绪（寻参完成且无运动错误），对应 PI_IsControllerReady(ID, piControllerReady)。返回 1=就绪，0=未就绪;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Ready:              output_control;
+  description.english: 就绪状态（1=就绪，0=未就绪）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Pi_Vel<- CHPi_Vel[::PiHandle,Axes,Velocity:]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  设置各轴运动速度，对应 PI_VEL(ID, szAxes, pdValueArray)。Velocity 为各轴速度 tuple（用户单位/秒），长度与轴数一致;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Velocity:           input_control;
+  description.english: 各轴速度 tuple（用户单位/秒），长度与轴数一致;
+  default_type:       real;
+  multivalue:         true;
+  sem_type:           real;
+  type_list:          real,integer;
+
+Pi_QVel<- CHPi_QVel[::PiHandle,Axes:Velocity]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  查询各轴速度设置，对应 PI_qVEL(ID, szAxes, pdValueArray)。返回各轴当前速度（用户单位/秒），长度与轴数一致;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Velocity:           output_control;
+  description.english: 各轴当前速度（用户单位/秒），长度与轴数一致;
+  default_type:       real;
+  multivalue:         true;
+  sem_type:           real;
+  type_list:          real;
+
+Pi_IsMoving<- CHPi_IsMoving[::PiHandle,Axes:IsMoving]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  查询各轴是否在运动，对应 PI_IsMoving(ID, szAxes, pbValueArray)。返回各轴运动状态（1=运动中，0=已停止），长度与轴数一致。典型用法：发目标后轮询直到全 0;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  IsMoving:           output_control;
+  description.english: 各轴运动状态（1=运动中，0=已停止），长度与轴数一致;
+  default_type:       integer;
+  multivalue:         true;
+  sem_type:           integer;
+  type_list:          integer;
+
+Pi_QPos<- CHPi_QPos[::PiHandle,Axes:Positions]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  查询各轴当前位置，对应 PI_qPOS(ID, szAxes, pdValueArray)。返回各轴实际位置（用户单位），长度与轴数一致;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb / Pi_OpenRs232 / Pi_OpenTcp 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴名串（厂商格式，空白分隔，如 '1' 或 '1 2'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Positions:          output_control;
+  description.english: 各轴当前位置（用户单位），长度与轴数一致;
+  default_type:       real;
+  multivalue:         true;
+  sem_type:           real;
+  type_list:          real;
+
+Pi_EnumerateUsb<- CHPi_EnumerateUsb[::Filter:Descriptions]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  枚举当前通过 USB 连接的 PI GCS2 控制器，对应 PI_EnumerateUSB。输出为字符串 tuple，每项为一个设备描述串（可原样传给 Pi_OpenUsb），无设备时输出空 tuple。用于设备发现，无需预先建立连接;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  Filter:             input_control;
+  description.english: 设备型号过滤串（如 'C-884'），空串表示不过滤;
+  default_type:       string;
+  default_value:      '';
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Descriptions:       output_control;
+  description.english: USB 控制器描述串 tuple（每项可传给 Pi_OpenUsb），无设备时为空 tuple;
+  default_type:       string;
+  multivalue:         true;
+  sem_type:           string;
+  type_list:          string;
+
+Pi_OpenUsb<- CHPi_OpenUsb[::Description:PiHandle]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  通过 USB 连接 PI GCS2 控制器，对应 PI_ConnectUSB(Description)，描述串由 Pi_EnumerateUsb 获得。成功后输出 PiController 句柄，后续所有 Pi_* 算子均使用该句柄;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  Description:        input_control;
+  description.english: USB 设备描述串（Pi_EnumerateUsb 的输出项）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  PiHandle:           output_control;
+  description.english: PI 控制器句柄（PiController），供其余 Pi_* 算子使用，用 close 算子或自动析构断开连接;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+Pi_Close<- CHPi_Close[::PiHandle:]
+short.german
+  Motion control (PI GCS2).;
+
+short.english
+  断开 PI GCS2 控制器连接并释放句柄，对应 PI_CloseConnection。句柄析构函数会自动关连接，本算子用于显式提前释放；关闭后句柄不可再用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,PI;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  PiHandle:           input_control;
+  description.english: Pi_OpenUsb 输出的 PI 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;

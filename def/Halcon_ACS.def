@@ -1,0 +1,1606 @@
+Acs_ToPoint<- CHAcs_ToPoint[::AcsHandle,Flags,Axis,Point:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  单轴点到点运动，对应 acsc_ToPoint(Handle, Flags, Axis, Point, Wait)。Flags 为运动标志位或：0=绝对运动，2=ACSC_AMF_RELATIVE=相对运动，可再或 1=ACSC_AMF_WAIT 等待运动完成，其余标志见 ACSC.h 的 ACSC_AMF_* 定义。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Flags:              input_control;
+  description.english: 运动标志位或（0=绝对，2=相对 ACSC_AMF_RELATIVE，或 1=ACSC_AMF_WAIT 等待完成）;
+  default_type:       integer;
+  default_value:      0;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Point:              input_control;
+  description.english: 目标位置（用户单位，Flags 含 ACSC_AMF_RELATIVE 时为相对位移）;
+  default_type:       real;
+  multivalue:         false;
+  sem_type:           real;
+  type_list:          real,integer;
+
+Acs_ToPointM<- CHAcs_ToPointM[::AcsHandle,Flags,Axes,Point:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  多轴联动点到点运动（各轴同时到达，非插补），对应 acsc_ToPointM(Handle, Flags, Axes, Point, Wait)。Axes 为轴号 tuple，Point 为各轴目标位置 tuple，两者必须等长。Flags 语义同 Acs_ToPoint。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Flags:              input_control;
+  description.english: 运动标志位或（0=绝对，2=相对 ACSC_AMF_RELATIVE，或 1=ACSC_AMF_WAIT 等待完成）;
+  default_type:       integer;
+  default_value:      0;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴号 tuple（如 [0,1] 表示 X/Y 联动），各轴同时到达;
+  default_type:       integer;
+  multivalue:         true;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Point:              input_control;
+  description.english: 各轴目标位置 tuple，长度必须与 Axes 一致;
+  default_type:       real;
+  multivalue:         true;
+  sem_type:           real;
+  type_list:          real,integer;
+
+Acs_WaitMotionEnd<- CHAcs_WaitMotionEnd[::AcsHandle,Axis,Timeout:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  等待指定轴运动完成，对应 acsc_WaitMotionEnd(Handle, Axis, Timeout)。Timeout 为超时时间（毫秒），-1 表示无限等待；超时或轴故障返回厂商错误;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Timeout:            input_control;
+  description.english: 超时时间（毫秒），-1 表示无限等待;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_Halt<- CHAcs_Halt[::AcsHandle,Axis:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  单轴减速停止，对应 acsc_Halt(Handle, Axis, Wait)。按当前减速度平滑停止该轴。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_HaltM<- CHAcs_HaltM[::AcsHandle,Axes:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  多轴减速停止，对应 acsc_HaltM(Handle, Axes, Wait)。按当前减速度平滑停止 Axes 中的所有轴。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴号 tuple（如 [0,1]），停止所有这些轴;
+  default_type:       integer;
+  multivalue:         true;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_SetVelocity<- CHAcs_SetVelocity[::AcsHandle,Axis,Velocity:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  设置单轴运动速度，对应 acsc_SetVelocity(Handle, Axis, Velocity, Wait)。Velocity 单位为用户单位/秒（受控制器速度比例因子影响）。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Velocity:           input_control;
+  description.english: 运动速度（用户单位/秒）;
+  default_type:       real;
+  multivalue:         false;
+  sem_type:           real;
+  type_list:          real,integer;
+
+Acs_GetVelocity<- CHAcs_GetVelocity[::AcsHandle,Axis:Velocity]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  查询单轴当前运动速度设置，对应 acsc_GetVelocity(Handle, Axis, Velocity, Wait)。返回值为用户单位/秒;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Velocity:           output_control;
+  description.english: 当前速度设置（用户单位/秒）;
+  default_type:       real;
+  multivalue:         false;
+  sem_type:           real;
+  type_list:          real;
+
+Acs_Enable<- CHAcs_Enable[::AcsHandle,Axis:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  使能单轴（上电/闭环），对应 acsc_Enable(Handle, Axis, Wait)。使能完成可用 Acs_WaitMotorEnabled 等待。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_EnableM<- CHAcs_EnableM[::AcsHandle,Axes:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  多轴同时使能，对应 acsc_EnableM(Handle, Axes, Wait)。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴号 tuple（如 [0,1]），使能所有这些轴;
+  default_type:       integer;
+  multivalue:         true;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_Disable<- CHAcs_Disable[::AcsHandle,Axis:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  下使能单轴（断闭环），对应 acsc_Disable(Handle, Axis, Wait)。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_DisableM<- CHAcs_DisableM[::AcsHandle,Axes:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  多轴同时下使能，对应 acsc_DisableM(Handle, Axes, Wait)。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴号 tuple（如 [0,1]），下使能所有这些轴;
+  default_type:       integer;
+  multivalue:         true;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_DisableAll<- CHAcs_DisableAll[::AcsHandle:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  控制器全部轴下使能，对应 acsc_DisableAll(Handle, Wait)。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+Acs_WaitMotorEnabled<- CHAcs_WaitMotorEnabled[::AcsHandle,Axis,State,Timeout:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  等待轴使能状态到达指定值，对应 acsc_WaitMotorEnabled(Handle, Axis, State, Timeout)。State=1 等待使能完成，State=0 等待下使能完成。Timeout 单位毫秒，-1 表示无限等待; 
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  State:              input_control;
+  description.english: 目标使能状态（1=等待使能完成，0=等待下使能完成）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Timeout:            input_control;
+  description.english: 超时时间（毫秒），-1 表示无限等待;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_GetFPosition<- CHAcs_GetFPosition[::AcsHandle,Axis:FPosition]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  查询单轴反馈位置（编码器实际位置），对应 acsc_GetFPosition(Handle, Axis, FPosition, Wait)。返回值为用户单位;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  FPosition:          output_control;
+  description.english: 反馈位置（用户单位）;
+  default_type:       real;
+  multivalue:         false;
+  sem_type:           real;
+  type_list:          real;
+
+Acs_GetAxisState<- CHAcs_GetAxisState[::AcsHandle,Axis:State]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  查询单轴轴状态字，对应 acsc_GetAxisState(Handle, Axis, State, Wait)。返回整数位掩码，各位含义见 ACS 文档 Axis State 位定义（如 ACSC_AST_*)，常用位：bit0 运动完成、bit5 轴使能;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  State:              output_control;
+  description.english: 轴状态字（整数位掩码，见 ACS 文档 Axis State 位定义）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_GetMotorState<- CHAcs_GetMotorState[::AcsHandle,Axis:State]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  查询单轴电机状态字，对应 acsc_GetMotorState(Handle, Axis, State, Wait)。返回整数位掩码，各位含义见 ACS 文档 Motor State 位定义（如 ACSC_MST_*);
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axis:               input_control;
+  description.english: 轴号（厂商轴索引，从 0 开始）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  State:              output_control;
+  description.english: 电机状态字（整数位掩码，见 ACS 文档 Motor State 位定义）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_GetTimeout<- CHAcs_GetTimeout[::AcsHandle:Timeout]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  查询连接当前超时时间，对应 acsc_GetTimeout(Handle)。返回值为毫秒;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Timeout:            output_control;
+  description.english: 当前超时时间（毫秒）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_SysInfo<- CHAcs_SysInfo[::AcsHandle,Key:Value]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  查询控制器系统信息，对应 acsc_SysInfo(Handle, Key, Value, Wait)。Key 为信息索引（0-17，见 ACS 文档 SysInfo 键表，如轴数/存储容量等），返回实数值;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Key:                input_control;
+  description.english: 系统信息索引（0-17，见 ACS 文档 SysInfo 键表）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Value:              output_control;
+  description.english: 系统信息值;
+  default_type:       real;
+  multivalue:         false;
+  sem_type:           real;
+  type_list:          real;
+
+Acs_ReadReal<- CHAcs_ReadReal[::AcsHandle,NBuf,Var,From1,To1,From2,To2:Values]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  读取控制器实数变量，对应 acsc_ReadReal(Handle, NBuf, Var, From1, To1, From2, To2, Values, Wait)。Var 支持数组元素语法（如 'FPOS(0)'、'SRLIMIT(0,1)'）；From1/To1/From2/To2 为数组区间下标，全 -1 表示标量读取（默认值），否则按区间返回 tuple。NBuf 为控制器 Buffer 号（读全局变量传 0）;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  NBuf:               input_control;
+  description.english: 控制器 Buffer 号（读全局变量传 0）;
+  default_type:       integer;
+  default_value:      0;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Var:                input_control;
+  description.english: 变量名（字符串，支持数组元素语法如 'FPOS(0)'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  From1:              input_control;
+  description.english: 第一维起始下标（-1 表示标量）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  To1:                input_control;
+  description.english: 第一维结束下标（-1 表示标量）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  From2:              input_control;
+  description.english: 第二维起始下标（-1 表示不用第二维）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  To2:                input_control;
+  description.english: 第二维结束下标（-1 表示不用第二维）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Values:             output_control;
+  description.english: 读取到的实数值 tuple（标量时为单元素 tuple）;
+  default_type:       real;
+  multivalue:         true;
+  sem_type:           real;
+  type_list:          real;
+
+Acs_ReadInteger<- CHAcs_ReadInteger[::AcsHandle,NBuf,Var,From1,To1,From2,To2:Values]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  读取控制器整数变量，对应 acsc_ReadInteger(Handle, NBuf, Var, From1, To1, From2, To2, Values, Wait)。参数语义同 Acs_ReadReal;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  NBuf:               input_control;
+  description.english: 控制器 Buffer 号（读全局变量传 0）;
+  default_type:       integer;
+  default_value:      0;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Var:                input_control;
+  description.english: 变量名（字符串，支持数组元素语法如 'MFLAGS(0)'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  From1:              input_control;
+  description.english: 第一维起始下标（-1 表示标量）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  To1:                input_control;
+  description.english: 第一维结束下标（-1 表示标量）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  From2:              input_control;
+  description.english: 第二维起始下标（-1 表示不用第二维）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  To2:                input_control;
+  description.english: 第二维结束下标（-1 表示不用第二维）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Values:             output_control;
+  description.english: 读取到的整数值 tuple（标量时为单元素 tuple）;
+  default_type:       integer;
+  multivalue:         true;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_WriteReal<- CHAcs_WriteReal[::AcsHandle,NBuf,Var,From1,To1,From2,To2,Values:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  写入控制器实数变量，对应 acsc_WriteReal(Handle, NBuf, Var, From1, To1, From2, To2, Values, Wait)。Var/区间语义同 Acs_ReadReal；Values 长度必须与区间元素个数一致（全 -1 时为 1 个标量值），如写软限位 SRLIMIT;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  NBuf:               input_control;
+  description.english: 控制器 Buffer 号（写全局变量传 0）;
+  default_type:       integer;
+  default_value:      0;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Var:                input_control;
+  description.english: 变量名（字符串，支持数组元素语法如 'SRLIMIT(0)'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  From1:              input_control;
+  description.english: 第一维起始下标（-1 表示标量）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  To1:                input_control;
+  description.english: 第一维结束下标（-1 表示标量）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  From2:              input_control;
+  description.english: 第二维起始下标（-1 表示不用第二维）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  To2:                input_control;
+  description.english: 第二维结束下标（-1 表示不用第二维）;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Values:             input_control;
+  description.english: 待写入的实数值 tuple，长度与区间元素个数一致（标量时为单元素）;
+  default_type:       real;
+  multivalue:         true;
+  sem_type:           real;
+  type_list:          real,integer;
+
+Acs_RunBuffer<- CHAcs_RunBuffer[::AcsHandle,Buffer,Label:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  启动控制器内预置的 ACSPL+ 程序（Buffer），对应 acsc_RunBuffer(Handle, Buffer, Label, Wait)。常用于运行初始化/回零流程（如 Buffer 2）；Label 为空串表示从 Buffer 开头运行。Wait 固定为同步调用（等命令被接受，不等程序跑完，等完成用 Acs_WaitProgramEnd）;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Buffer:             input_control;
+  description.english: Buffer 号（控制器内 ACSPL+ 程序编号）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Label:              input_control;
+  description.english: 程序标签名，空串表示从 Buffer 开头运行;
+  default_type:       string;
+  default_value:      '';
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+Acs_StopBuffer<- CHAcs_StopBuffer[::AcsHandle,Buffer:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  停止控制器内运行的 ACSPL+ 程序（Buffer），对应 acsc_StopBuffer(Handle, Buffer, Wait)。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Buffer:             input_control;
+  description.english: Buffer 号（控制器内 ACSPL+ 程序编号）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_WaitProgramEnd<- CHAcs_WaitProgramEnd[::AcsHandle,Buffer,Timeout:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  等待控制器 Buffer 内程序运行结束，对应 acsc_WaitProgramEnd(Handle, Buffer, Timeout)。Timeout 单位毫秒，-1 表示无限等待;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Buffer:             input_control;
+  description.english: Buffer 号（控制器内 ACSPL+ 程序编号）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  Timeout:            input_control;
+  description.english: 超时时间（毫秒），-1 表示无限等待;
+  default_type:       integer;
+  default_value:      -1;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_FaultClearM<- CHAcs_FaultClearM[::AcsHandle,Axes:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  清除多轴驱动故障，对应 acsc_FaultClearM(Handle, Axes, Wait)。轴发生驱动故障（如过流/跟随误差）使能被拒绝时，先清故障再重新使能。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Axes:               input_control;
+  description.english: 轴号 tuple（如 [0,1]），清除所有这些轴的驱动故障;
+  default_type:       integer;
+  multivalue:         true;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_RegisterEmergencyStop<- CHAcs_RegisterEmergencyStop[:::]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  注册进程级急停处理，对应 acsc_RegisterEmergencyStop()。注册后 ACS 库在控制器急停事件时中断当前阻塞调用并返回急停错误；对进程内所有连接生效，重复注册会报错。不用时调 Acs_UnregisterEmergencyStop 注销;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+Acs_UnregisterEmergencyStop<- CHAcs_UnregisterEmergencyStop[:::]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  注销急停处理，对应 acsc_UnregisterEmergencyStop()。注销后急停事件不再中断阻塞调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+Acs_Command<- CHAcs_Command[::AcsHandle,Command:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  向控制器发送任意 ACSPL+ 命令（事务型，带查询应答时用 Acs_Transaction），对应 acsc_Command(Handle, OutBuf, OutCount, Wait)。用于未被专用算子覆盖的厂商功能，如执行赋值语句。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Command:            input_control;
+  description.english: ACSPL+ 命令字符串（如 'ENABLE 0'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+Acs_Transaction<- CHAcs_Transaction[::AcsHandle,Request:Reply]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  发送 ACSPL+ 查询命令并接收应答，对应 acsc_Transaction(Handle, OutBuf, OutCount, InBuf, InCount, Received, Wait)。用于查询类命令（如 '?FPOS(0)' 读轴 0 反馈位置、'?MFLAGS(0)' 读电机标志），Reply 为控制器返回文本。Wait 固定为同步调用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  Request:            input_control;
+  description.english: ACSPL+ 查询命令字符串（以 '?' 开头，如 '?FPOS(0)'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Reply:              output_control;
+  description.english: 控制器返回的应答文本;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+Acs_GetErrorString<- CHAcs_GetErrorString[::AcsHandle,ErrorCode:ErrorString]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  把 ACS 错误码翻译为错误文本，对应 acsc_GetErrorString(Handle, ErrorCode, ErrorStr, Count, Received)。用于查看厂商错误的具体含义;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+parameter
+  ErrorCode:          input_control;
+  description.english: 待翻译的 ACS 错误码（厂商调用返回的非零值）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  ErrorString:        output_control;
+  description.english: 错误码对应的文本说明;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+Acs_GetLibraryVersion<- CHAcs_GetLibraryVersion[:: : Version]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  查询 ACS SPiiPlus 运动控制库（ACSCL_x64.dll）的版本号，对应厂商 API acsc_GetLibraryVersion()，无需连接控制器即可调用，返回值与厂商编码一致（打包的整数版本号）。用于验证扩展包与厂商库的链接是否正常;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  Version:            output_control;
+  description.english: 厂商库版本号（acsc_GetLibraryVersion 的原始返回值，打包整数）;
+  default_type:       integer;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+Acs_Open<- CHAcs_Open[::IpAddress,Port:AcsHandle]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  通过 Ethernet TCP 连接 ACS SPiiPlus 运动控制器，对应 acsc_OpenCommEthernetTCP(IpAddress, Port)，默认端口 701。成功后输出 AcsController 句柄，后续所有 Acs_* 算子均使用该句柄。目标机器需要有效的 ACS 授权（Wibu 加密狗），连接失败返回厂商错误码;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  IpAddress:          input_control;
+  description.english: 控制器 IP 地址（字符串，如 '10.0.0.100'）;
+  default_type:       string;
+  multivalue:         false;
+  sem_type:           string;
+  type_list:          string;
+
+parameter
+  Port:               input_control;
+  description.english: TCP 端口号，厂商默认 701;
+  default_type:       integer;
+  default_value:      701;
+  multivalue:         false;
+  sem_type:           integer;
+  type_list:          integer;
+
+parameter
+  AcsHandle:          output_control;
+  description.english: ACS 控制器句柄（sem_type AcsController），供其余 Acs_* 算子使用，用 close 算子或自动析构断开连接;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;
+
+Acs_Close<- CHAcs_Close[::AcsHandle:]
+short.german
+  Motion control (ACS SPiiPlus).;
+
+short.english
+  断开 ACS SPiiPlus 控制器连接并释放句柄，对应 acsc_CloseComm。句柄析构函数会自动关连接，本算子用于显式提前释放；关闭后句柄不可再用;
+
+module
+  foundation;
+
+chapter.german
+  BenutzerErweiterungen;
+
+chapter.english
+  UserExtensions;
+
+keywords.english
+  UserExtensions,Motion,ACS;
+
+parallelization
+  process_exclusively: false;
+  process_locally:     false;
+  process_mutual:      true;
+  method:              none;
+
+parameter
+  AcsHandle:          input_control;
+  description.english: Acs_Open 输出的 ACS 控制器句柄;
+  default_type:       handle;
+  multivalue:         false;
+  sem_type:           handle;
+  type_list:          handle;

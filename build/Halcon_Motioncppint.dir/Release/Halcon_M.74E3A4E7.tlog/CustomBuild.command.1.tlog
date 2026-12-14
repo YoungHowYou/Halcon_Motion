@@ -1,0 +1,24 @@
+^C:\USERS\HAOYU.YANG\DESKTOP\SOURCE\HALCON_EXTENSION\HALCON_MOTION\BUILD\CMAKEFILES\630AFDBE1627C7FB7AB01B9226557FE3\HCPPHALCON_MOTION.CPP.RULE
+setlocal
+cd C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\MVTec\HALCON-24.11-Progress-Steady\bin\x64-win64\hcomp.exe" -u -P -pHalcon_Motion C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\HAOYU.YANG\DESKTOP\SOURCE\HALCON_EXTENSION\HALCON_MOTION\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion -BC:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build --check-stamp-file C:/Users/haoyu.yang/Desktop/source/Halcon_Extension/Halcon_Motion/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

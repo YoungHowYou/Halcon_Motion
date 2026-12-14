@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\HHalcon_Motion.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\source\Halcon_Motion.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\source\Halcon_ACS.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\source\Halcon_PI.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include\Halcon_ACS.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\include\Halcon_PI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_ACS.def">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\def\Halcon_PI.def">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\build\CMakeFiles\630afdbe1627c7fb7ab01b9226557fe3\HHalcon_Motion.c.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\haoyu.yang\Desktop\source\Halcon_Extension\Halcon_Motion\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{9E387980-29F1-35C8-BAB5-8D49F4B6F013}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{2FD31942-78C3-38E5-BEFA-02811B5DBBE9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6B96CD26-5C4F-3F77-810F-CA83FB11665F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
